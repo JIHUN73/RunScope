@@ -1,0 +1,40 @@
+{
+  "status": "KTH_EVENT_GATE_VALIDATED_ON_PSEUDO_LABELS_NO_FORCE_F1_CLAIM",
+  "model_sha256": "1a618782e23c9adb5360254ff4e1a11a3ff742b5b2a7a75391e2bfe8c7f4e091",
+  "selected_model": "histgb_depth_2_l2_0.1",
+  "selected_threshold": 0.37999999999999995,
+  "training_events": 357,
+  "training_positive_consensus_events": 208,
+  "validation_events": 485,
+  "validation_positive_consensus_events": 335,
+  "validation_pseudo_label_agreement": {
+    "pseudo_label_agreement_f1": 0.9117221418234442,
+    "precision": 0.8848314606741573,
+    "recall": 0.9402985074626866,
+    "true_positive": 315,
+    "false_positive": 41,
+    "false_negative": 20
+  },
+  "accept_all_frozen_teacher_baseline": {
+    "pseudo_label_agreement_f1": 0.8170731707317073,
+    "precision": 0.6907216494845361,
+    "recall": 1.0,
+    "true_positive": 335,
+    "false_positive": 150,
+    "false_negative": 0
+  },
+  "f1_improvement_over_accept_all_teacher": 0.09464897109173698,
+  "validation_subject_f1_range": {
+    "minimum": 0.819672131147541,
+    "maximum": 0.9803921568627451
+  },
+  "prior_locked_test_data_accessed": false,
+  "kth_official_test_data_accessed": false,
+  "post_validation_retraining_performed": false,
+  "limitations": [
+    "Targets are frozen-teacher/ankle consensus pseudo-labels.",
+    "The score is not manual-contact or force-plate F1.",
+    "Model family and threshold were selected on the KTH validation split.",
+    "The KTH official test split remains untouched for a later frozen evaluation plan."
+  ]
+}

@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.RunScope" parent="Base.Theme.RunScope">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowSplashScreenBackground">@color/brand_blue</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher_foreground</item>
+    </style>
+</resources>

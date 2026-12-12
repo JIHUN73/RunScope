@@ -1,0 +1,73 @@
+{
+  "status": "FROZEN_BEFORE_TEST_ACCESS",
+  "artifact": "./model_v1/twente_subject_split_v3/runscope_twente_v3_frozen.joblib",
+  "artifact_sha256": "47199540038179fd60d0976415ea17af779c02d0af83adfc60053132f2685ec2",
+  "selected_candidate": "speed_median",
+  "selection_basis": "highest mean subject-disjoint LOSO macro F1 on development subjects only",
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "locked_test_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "development_strides": 3383,
+  "development_loso_macro_f1": {
+    "speed_median": {
+      "mean": 0.9391484594282795,
+      "std": 0.028226100361824397,
+      "min": 0.8979784757017789,
+      "max": 0.9784362138074745
+    },
+    "ridge_poly2": {
+      "mean": 0.9332817566692414,
+      "std": 0.042341746933321864,
+      "min": 0.8494348003376824,
+      "max": 0.9680817173208376
+    },
+    "hist_gbr": {
+      "mean": 0.9184710734470329,
+      "std": 0.04384994448476474,
+      "min": 0.8491807181826457,
+      "max": 0.9578398484200732
+    },
+    "random_forest": {
+      "mean": 0.9175114394928391,
+      "std": 0.04339906784948957,
+      "min": 0.8486630016176843,
+      "max": 0.9556952640305811
+    }
+  },
+  "test_access_before_freeze": false,
+  "prohibition": "Never refit, recalibrate, select, or tune this artifact using Subj04 or Subj11.",
+  "inputs_sha256": {
+    "./data/twente_sensor/Subj05/extracted_run63/Subj05/Subj05_run_63.mat": "d92743115f52d9cd09f9654468926f63bf73c65728cbd2716fcb94ba137aab35",
+    "./data/twente_sensor/Subj05/extracted_run81/Subj05/Subj05_run_81.mat": "32389a1e0fcf9707e4eceefed123bd54b0d9682a6131ff73a2416470c8ea4e4e",
+    "./data/twente_sensor/Subj05/extracted_run99/Subj05/Subj05_run_99.mat": "d2cff28b45eb9d5385164374260345e7f7e2605bfcc3118e74cd10b636ab3f79",
+    "./data/twente_sensor/Subj06/development_extracted/Subj06/Subj06_run_63.mat": "bb9057c664d2621c529157d570ba70fca83dbe8b4645e3d749fea1bf0a5af7fd",
+    "./data/twente_sensor/Subj06/development_extracted/Subj06/Subj06_run_81.mat": "c27a96213d11e43dfa07d85c69ccd84c2bd6bcbe7b096c5e1d5b8d54d2f5f620",
+    "./data/twente_sensor/Subj06/development_extracted/Subj06/Subj06_run_99.mat": "31902ea3417846ef67afb4cbdd43893415bb379c683a1bad5ed13ab1af58e0e8",
+    "./data/twente_sensor/Subj07/development_extracted/Subj07/Subj07_run_63.mat": "d50d3a122c63491bdf23a05764d866d0e94b72e1fd7ead5b8a2f5fb1347c4da0",
+    "./data/twente_sensor/Subj07/development_extracted/Subj07/Subj07_run_81.mat": "019889dff6d688d25d96b504d0603cb3e85467e7d243088946e4b7979770bc05",
+    "./data/twente_sensor/Subj07/development_extracted/Subj07/Subj07_run_99.mat": "d703d4c1f18f92c789f1c6078ac14f6368aa5a5aa80b772a286795d552807645",
+    "./data/twente_sensor/Subj08/development_extracted/Subj08/Subj08_run_63.mat": "fe1821bac7de241e4bdb74395003bffc57bc6dc128f65cf8d30cf41106bc80af",
+    "./data/twente_sensor/Subj08/development_extracted/Subj08/Subj08_run_81.mat": "e9684c6784df23a1b30b0d57d7601d98ea1157f36a709b60041958ba12b0b5cf",
+    "./data/twente_sensor/Subj08/development_extracted/Subj08/Subj08_run_99.mat": "7f3633af60a5c99288e575af60e925a1aab2ed0265dd82e25d66719d6d37aa0d",
+    "./data/twente_sensor/Subj09/development_extracted/Subj09/Subj09_run_63.mat": "d1efcd73d7f5ea9bc51558c62f1bfc0001181709ff67720a8cc26519efa4e0ae",
+    "./data/twente_sensor/Subj09/development_extracted/Subj09/Subj09_run_81.mat": "ad59123f569bb10ba24deaa3da0058081df26a370d81b1bd6fe501958b7989bf",
+    "./data/twente_sensor/Subj09/development_extracted/Subj09/Subj09_run_99.mat": "f15de0409a58f9e4fc0482a4703f5fe88f5dab5742756d75bc581db4ba67db64",
+    "./data/twente_sensor/Subj10/development_extracted/Subj10/Subj10_run_63.mat": "c5c912993b0a173db86887e1f28db0c2e6f8e1d14420194423af9cb41354b526",
+    "./data/twente_sensor/Subj10/development_extracted/Subj10/Subj10_run_81.mat": "fe261d54212addb8c37e250d673475dc7fd625ec24d3078444900e6e44d60b9b",
+    "./data/twente_sensor/Subj10/development_extracted/Subj10/Subj10_run_99.mat": "0870942308d11d5e6ce7deb9a5d9629a6a10779f18eec0c24de1c43a5bdf6675",
+    "./data/twente_sensor/Subj12/development_extracted/Subj12/Subj12_run_63.mat": "7672d765eec3ad320718e8dc56fac55dcefdfbea289121259362c4ac308e938b",
+    "./data/twente_sensor/Subj12/development_extracted/Subj12/Subj12_run_81.mat": "ba3574350a4255152a23053c6a37d7deec499654750ed4c74c905c5476f73f1e",
+    "./data/twente_sensor/Subj12/development_extracted/Subj12/Subj12_run_99.mat": "38cac71f1dd73f9ca876790ad67be4fe9c432e1698c635ce7f39d1754ddc0f78"
+  },
+  "split_lock_sha256": "0b6b26e79f38eecd222a1bbe402dc6f063b07606af57611e6963d6fe77888fd6"
+}

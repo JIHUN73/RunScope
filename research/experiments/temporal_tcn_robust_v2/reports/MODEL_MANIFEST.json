@@ -1,0 +1,34 @@
+{
+  "status": "DEVELOPMENT_ONLY_ROBUST_MODEL_FROZEN",
+  "experiment": "temporal_tcn_robust_v2",
+  "artifact": "experiments/temporal_tcn_robust_v2/artifacts/temporal_tcn_robust_v2.pt",
+  "artifact_sha256": "a95cfe736fba1902384e69b2fbbabe78a360cde93b050a22e2cdf879d5982bbf",
+  "epochs": 45,
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "forbidden_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "forbidden_subjects_accessed": false,
+  "development_loso_macro_f1_means": {
+    "baseline_clean_macro_f1": 0.6995383918636939,
+    "baseline_corrupted_macro_f1": 0.4345484237396114,
+    "robust_clean_macro_f1": 0.6998423951720621,
+    "robust_corrupted_macro_f1": 0.6959926557508153
+  },
+  "robust_corrupted_gain_over_baseline": 0.26144423201120387,
+  "clean_change_from_baseline": 0.000304003308368217,
+  "limitations": [
+    "Corruption validation is synthetic and does not replace force-labeled external validation.",
+    "The failed Vimeo video was not used as a label source or training example.",
+    "Subj04 and Subj11 remain untouched for one-time final testing."
+  ]
+}

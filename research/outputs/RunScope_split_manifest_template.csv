@@ -1,0 +1,1 @@
+dataset_id,subject_id,session_id,trial_id,camera_id,foot,speed_mps,condition,source_file,split,split_method,split_seed,phase_label_source,quality_label_source,usable,hold_reason

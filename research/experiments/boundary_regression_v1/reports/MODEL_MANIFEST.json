@@ -1,0 +1,34 @@
+{
+  "status": "DEVELOPMENT_ONLY_MODEL_FROZEN",
+  "experiment": "boundary_regression_v1",
+  "selected_candidate": "ridge",
+  "selection_rule": "highest mean development-only subject-disjoint LOSO macro F1 among learned candidates",
+  "artifact": "experiments/boundary_regression_v1/artifacts/boundary_regression_v1.joblib",
+  "artifact_sha256": "d62a7c141de5e3dfd41954d89c60fb325dcc8bcc6d9f886f2dd421b990031b15",
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "forbidden_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "forbidden_subjects_accessed": false,
+  "matched_development_strides": 460,
+  "mean_sync_absolute_correlation": 0.5564058055385737,
+  "selected_loso_macro_f1_mean": 0.7056351007333993,
+  "baseline_loso_macro_f1_mean": 0.6095883227568918,
+  "macro_f1_improvement": 0.09604677797650751,
+  "landing_f1_selected": 0.3728765664229205,
+  "landing_f1_baseline": 0.27289801997939617,
+  "limitations": [
+    "This is development-only LOSO evidence, not a new untouched-test result.",
+    "Subj04 and Subj11 were already used by the historical v3 final test and are deliberately excluded here.",
+    "A future genuinely untouched subject/video set is required for final generalization claims."
+  ]
+}

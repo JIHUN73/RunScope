@@ -1,0 +1,92 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 5ffb2a7..736dbb9 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,6 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <application
++        android:networkSecurityConfig="@xml/analysis_network"
+         android:allowBackup="false"
+         android:icon="@mipmap/ic_launcher"
+diff --git a/app/src/main/java/app/runscope/mobile/ui/PrepareScreen.kt b/app/src/main/java/app/runscope/mobile/ui/PrepareScreen.kt
+index f846a67..8b82f8a 100644
+--- a/app/src/main/java/app/runscope/mobile/ui/PrepareScreen.kt
++++ b/app/src/main/java/app/runscope/mobile/ui/PrepareScreen.kt
+@@ -20,5 +20,5 @@ import app.runscope.mobile.R
+ 
+ @Composable
+-internal fun PrepareScreen(onExample: () -> Unit) {
++internal fun PrepareScreen(onExample: () -> Unit, onAnalyze: () -> Unit) {
+     Page {
+         Text("분석할 영상", color = Ink, style = MaterialTheme.typography.headlineMedium)
+@@ -41,5 +41,5 @@ internal fun PrepareScreen(onExample: () -> Unit) {
+             Column(Modifier.padding(14.dp)) {
+                 OutlinedButton(
+-                    onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
++                    onClick = onAnalyze, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                     shape = RoundedCornerShape(11.dp),
+                     colors = ButtonDefaults.outlinedButtonColors(disabledContentColor = Muted),
+@@ -47,5 +47,5 @@ internal fun PrepareScreen(onExample: () -> Unit) {
+                     Glyph(R.drawable.ic_gallery, tint = Muted, size = 18.dp)
+                     Spacer(Modifier.width(8.dp))
+-                    Text("영상 선택 · 준비 중")
++                    Text("영상 선택 및 분석")
+                 }
+                 TextButton(onClick = onExample, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+diff --git a/app/src/main/java/app/runscope/mobile/ui/RunScopeApp.kt b/app/src/main/java/app/runscope/mobile/ui/RunScopeApp.kt
+index b2d19c7..5243648 100644
+--- a/app/src/main/java/app/runscope/mobile/ui/RunScopeApp.kt
++++ b/app/src/main/java/app/runscope/mobile/ui/RunScopeApp.kt
+@@ -50,4 +50,6 @@ internal fun RunScopeApp() {
+     var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
+ 
++    var liveReport by remember { mutableStateOf<org.json.JSONObject?>(null) }
++
+     fun selectTab(tab: Tab) {
+         if (tab == active) return
+@@ -73,5 +75,5 @@ internal fun RunScopeApp() {
+         topBar = {
+             TopBar(
+-                active = active, onBack = { nav.popBackStack() },
++                active = active, analyzing = route == "analyze", onBack = { nav.popBackStack() },
+                 onGuide = { sheet = Sheet.GUIDE }, onReports = { sheet = Sheet.REPORTS },
+             )
+@@ -88,8 +90,14 @@ internal fun RunScopeApp() {
+             }
+             composable(Tab.PREPARE.route) {
+-                PrepareScreen(onExample = { sheet = Sheet.REPORTS })
++                PrepareScreen(onExample = { sheet = Sheet.REPORTS }, onAnalyze = { nav.navigate("analyze") })
++            }
++            composable("analyze") {
++                AnalyzeVideoScreen { result ->
++                    liveReport = result
++                    nav.navigate(Tab.REPORT.route) { popUpTo("analyze") { inclusive = true } }
++                }
+             }
+             composable(Tab.REPORT.route) {
+-                MyReportsScreen(onGuide = { sheet = Sheet.GUIDE })
++                liveReport?.let { LiveReportScreen(it) } ?: MyReportsScreen(onGuide = { sheet = Sheet.GUIDE })
+             }
+             composable(sampleRoute) { sampleEntry ->
+@@ -114,5 +122,5 @@ internal fun RunScopeApp() {
+ 
+ @Composable
+-private fun TopBar(active: Tab?, onBack: () -> Unit, onGuide: () -> Unit, onReports: () -> Unit) {
++private fun TopBar(active: Tab?, analyzing: Boolean, onBack: () -> Unit, onGuide: () -> Unit, onReports: () -> Unit) {
+     Row(
+         Modifier.fillMaxWidth().background(Paper)
+@@ -132,5 +140,5 @@ private fun TopBar(active: Tab?, onBack: () -> Unit, onGuide: () -> Unit, onRepo
+             IconButton(onClick = onBack) { Glyph(R.drawable.ic_back, "뒤로 가기") }
+             val title = when (active) {
+-                null -> "예시 리포트"
++                null -> if (analyzing) "영상 분석" else "예시 리포트"
+                 Tab.REPORT -> "내 리포트"
+                 else -> active.label
+@@ -139,5 +147,5 @@ private fun TopBar(active: Tab?, onBack: () -> Unit, onGuide: () -> Unit, onRepo
+         }
+         Spacer(Modifier.weight(1f))
+-        if (active == null) {
++        if (active == null && !analyzing) {
+             TextButton(onClick = onReports) {
+                 Text("리포트 선택", color = Blue, style = MaterialTheme.typography.labelMedium)

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "example": "A",
+  "strides": 31,
+  "phases": {
+    "landing": {
+      "value": 74,
+      "rating": "IMPROVE",
+      "note": "정강이 각도가 8° 이내인 보폭의 비율이 예시 기준보다 낮아요."
+    },
+    "braking": {
+      "value": 57.5,
+      "rating": "GOOD",
+      "note": "발을 디딘 쪽 무릎이 가장 많이 굽혀진 각도를 보폭마다 측정한 예시예요."
+    },
+    "propulsion": {
+      "value": 7.5,
+      "rating": "UNKNOWN",
+      "note": "속도와 개인차를 반영한 기준이 없어 각도만 표시해요."
+    },
+    "recovery": {
+      "value": 60.7,
+      "rating": "UNKNOWN",
+      "note": "측면 영상에서 회복 자세를 판정할 기준이 부족해요."
+    }
+  }
+}

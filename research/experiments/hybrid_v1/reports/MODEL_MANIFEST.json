@@ -1,0 +1,59 @@
+{
+  "status": "DEVELOPMENT_ONLY_HYBRID_FROZEN",
+  "experiment": "hybrid_v1",
+  "artifact": "experiments/hybrid_v1/artifacts/hybrid_v1.json",
+  "artifact_sha256": "d90991a6cdf8358c9f498f5c6483136c11b676e4960814bfaaa7851834ea68a6",
+  "meta_loso_macro_f1_mean": 0.7253567284628726,
+  "meta_loso_macro_f1_std": 0.08557630233232738,
+  "meta_loso_macro_f1_min": 0.578817707485647,
+  "meta_loso_per_stage_f1_mean": {
+    "landing": 0.39364269741904534,
+    "braking": 0.7742008903576832,
+    "propulsion": 0.7947596505400573,
+    "recovery": 0.9388236755347039
+  },
+  "component_scores_on_common_64_step_grid": {
+    "boundary_regression": {
+      "macro_f1_mean": 0.6896709801900079,
+      "landing_mean": 0.320840211401288,
+      "braking_mean": 0.7440369504007356,
+      "propulsion_mean": 0.7621893559201948,
+      "recovery_mean": 0.9316174030378133
+    },
+    "temporal_tcn": {
+      "macro_f1_mean": 0.6995383918636939,
+      "landing_mean": 0.3827086940442757,
+      "braking_mean": 0.746896544626946,
+      "propulsion_mean": 0.7443857355204679,
+      "recovery_mean": 0.9241625932630857
+    }
+  },
+  "selected_deployment_config": "tcn_landing_equal_others",
+  "all_oof_config_scores_for_deployment": {
+    "ridge_only": 0.7200218399137879,
+    "tcn_only": 0.7301013021442722,
+    "equal": 0.7332977741924154,
+    "tcn_landing_ridge_others": 0.7245220388956221,
+    "tcn_landing_equal_others": 0.7531891812047801,
+    "ridge_landing_tcn_others": 0.7269414320168928
+  },
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "forbidden_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "forbidden_subjects_accessed": false,
+  "limitations": [
+    "Development-only nested meta-LOSO evidence, not a new untouched-test result.",
+    "Both components inherit the same pose and force-label preparation limitations.",
+    "Final generalization requires new subjects not used by any prior experiment."
+  ]
+}

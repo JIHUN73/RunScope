@@ -1,0 +1,50 @@
+{
+  "status": "AUXILIARY_MODEL_TRAINED_NOT_FINAL_RUNNING_MODEL",
+  "experiment": "landing_aux_v1",
+  "artifact": "experiments/landing_aux_v1/artifacts/landing_aux_laas_v1.pt",
+  "artifact_sha256": "63a4a6780c6d7d1e1bfcfacdb43d12477d387f6f7157e56354be02b296b01cd4",
+  "epochs_fixed": 80,
+  "development_subjects": [
+    "PKFC",
+    "PKLP",
+    "PKLT",
+    "PKMT",
+    "PKRY"
+  ],
+  "sequences": 91,
+  "landing_sequences": 49,
+  "negative_sequences": 42,
+  "locked_twente_test_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "locked_twente_test_subjects_accessed": false,
+  "fixed_threshold_0_5_oof": {
+    "landing_f1": 0.0,
+    "landing_precision": 0.0,
+    "landing_recall": 0.0
+  },
+  "development_selected_threshold": 0.23500000000000001,
+  "selected_threshold_oof": {
+    "landing_f1": 0.15620641562064155,
+    "landing_precision": 0.09024979854955681,
+    "landing_recall": 0.5803108808290155,
+    "event_recall": 0.673469387755102,
+    "negative_sequence_false_alarm_rate": 0.40476190476190477,
+    "peak_onset_mae_ms": 55.992034912109375
+  },
+  "mean_fold_metrics_at_0_5": {
+    "landing_f1": 0.0,
+    "landing_precision": 0.0,
+    "landing_recall": 0.0,
+    "event_recall": 0.0419047619047619,
+    "negative_sequence_false_alarm_rate": 0.03333333333333333,
+    "peak_onset_mae_ms": 56.16368789672852
+  },
+  "limitations": [
+    "LAAS contains parkour landings, not treadmill running strides.",
+    "The five-subject LOSO metrics measure auxiliary-domain generalization only.",
+    "The OOF-selected threshold is a development setting and is not an untouched-test result.",
+    "The model must be integrated as a landing gate and tested once on the locked running set."
+  ]
+}

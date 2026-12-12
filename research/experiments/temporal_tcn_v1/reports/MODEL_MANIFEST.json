@@ -1,0 +1,40 @@
+{
+  "status": "DEVELOPMENT_ONLY_MODEL_FROZEN",
+  "experiment": "temporal_tcn_v1",
+  "architecture": "4-block dilated residual TCN, 48 channels",
+  "training_epochs_fixed": 45,
+  "decoder": "monotonic 4-1-2-3-4 Viterbi",
+  "artifact": "experiments/temporal_tcn_v1/artifacts/temporal_tcn_v1.pt",
+  "artifact_sha256": "1c793d9294a91a1e74beb68fa5a9fce5c9e6acc22b97c6019222f9c6f6ac391a",
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "forbidden_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "forbidden_subjects_accessed": false,
+  "development_sequences": 460,
+  "development_loso": {
+    "macro_f1_mean": 0.6995383918636939,
+    "macro_f1_std": 0.11079061632002454,
+    "macro_f1_min": 0.5228557241858078,
+    "per_stage_f1_mean": {
+      "landing": 0.3827086940442757,
+      "braking": 0.746896544626946,
+      "propulsion": 0.7443857355204679,
+      "recovery": 0.9241625932630857
+    }
+  },
+  "limitations": [
+    "Development-only LOSO result; it is not a new untouched-test result.",
+    "Labels inherit video-force synchronization and contact matching quality.",
+    "Subj04 and Subj11 are deliberately excluded."
+  ]
+}

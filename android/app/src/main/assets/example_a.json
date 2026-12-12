@@ -1,0 +1,61 @@
+{
+  "schema": 2,
+  "job_id": "demo-a",
+  "source": "demo",
+  "label": "예시 A",
+  "strides": 31,
+  "fps": 30.0,
+  "cadence_spm": null,
+  "score": null,
+  "quality_gate": {
+    "status": "pass",
+    "reason": null
+  },
+  "phases": {
+    "landing": {
+      "metric": "정강이와 수직선 사이 각도가 8° 이내인 보폭 비율",
+      "value": 74,
+      "unit": "%",
+      "reference": "80% 이상",
+      "rating": "IMPROVE",
+      "note": "정강이 각도가 8° 이내인 보폭의 비율이 예시 기준보다 낮아요.",
+      "frame": null,
+      "time_ms": null,
+      "image_ref": null
+    },
+    "braking": {
+      "metric": "무릎이 가장 많이 굽혀진 각도의 중앙값",
+      "value": 57.5,
+      "unit": "°",
+      "reference": "40° 이상",
+      "rating": "GOOD",
+      "note": "발을 디딘 쪽 무릎이 가장 많이 굽혀진 각도를 보폭마다 측정한 예시예요.",
+      "frame": null,
+      "time_ms": null,
+      "image_ref": null
+    },
+    "propulsion": {
+      "metric": "고관절이 펴진 정도(간접 지표)",
+      "value": 7.5,
+      "unit": "°",
+      "reference": null,
+      "rating": "UNKNOWN",
+      "note": "속도와 개인차를 반영한 기준이 없어 각도만 표시해요.",
+      "frame": null,
+      "time_ms": null,
+      "image_ref": null
+    },
+    "recovery": {
+      "metric": "이 장면에서 무릎이 굽혀진 각도",
+      "value": 60.7,
+      "unit": "°",
+      "reference": null,
+      "rating": "UNKNOWN",
+      "note": "측면 영상에서 회복 자세를 판정할 기준이 부족해요.",
+      "frame": null,
+      "time_ms": null,
+      "image_ref": null
+    }
+  },
+  "recommendations": []
+}

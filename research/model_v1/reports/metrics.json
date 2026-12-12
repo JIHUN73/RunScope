@@ -1,0 +1,173 @@
+{
+  "model_version": "0.1.0",
+  "selected_hyperparameters": {
+    "max_leaf_nodes": 15,
+    "max_depth": 6,
+    "learning_rate": 0.08,
+    "max_iter": 180,
+    "l2_regularization": 1.0
+  },
+  "selected_validation_macro_f1": 0.9640228289716541,
+  "iterations_used_final": 180,
+  "split_counts": {
+    "train": {
+      "subjects": [
+        "AB01",
+        "AB02",
+        "AB03",
+        "AB05",
+        "AB06",
+        "AB09"
+      ],
+      "events": 1480,
+      "frames": 109434,
+      "class_counts": {
+        "landing_window": 4440,
+        "braking": 26346,
+        "propulsion": 26342,
+        "recovery": 52306
+      }
+    },
+    "validation": {
+      "subjects": [
+        "AB07",
+        "AB08"
+      ],
+      "events": 484,
+      "frames": 35867,
+      "class_counts": {
+        "landing_window": 1452,
+        "braking": 7544,
+        "propulsion": 8221,
+        "recovery": 18650
+      }
+    },
+    "test": {
+      "subjects": [
+        "AB04",
+        "AB10"
+      ],
+      "events": 353,
+      "frames": 28623,
+      "class_counts": {
+        "landing_window": 1059,
+        "braking": 6694,
+        "propulsion": 7488,
+        "recovery": 13382
+      }
+    }
+  },
+  "test_ml_frame_metrics": {
+    "accuracy": 0.9521363938091745,
+    "macro_f1": 0.9585363083414177,
+    "weighted_f1": 0.9515140768451056,
+    "per_stage": {
+      "landing_window": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1059.0
+      },
+      "braking": {
+        "precision": 0.9536158861885004,
+        "recall": 0.9613086345981476,
+        "f1-score": 0.9574468085106383,
+        "support": 6694.0
+      },
+      "propulsion": {
+        "precision": 0.9454097885896322,
+        "recall": 0.8719284188034188,
+        "f1-score": 0.9071835487008476,
+        "support": 7488.0
+      },
+      "recovery": {
+        "precision": 0.9511143062544932,
+        "recall": 0.9886414586758332,
+        "f1-score": 0.9695148761541844,
+        "support": 13382.0
+      },
+      "accuracy": 0.9521363938091745,
+      "macro avg": {
+        "precision": 0.9625349952581566,
+        "recall": 0.9554696280193499,
+        "f1-score": 0.9585363083414177,
+        "support": 28623.0
+      },
+      "weighted avg": {
+        "precision": 0.9520156826818508,
+        "recall": 0.9521363938091745,
+        "f1-score": 0.9515140768451056,
+        "support": 28623.0
+      }
+    }
+  },
+  "test_ml_event_timing": {
+    "stage3_mae_ms": 16.52691183617027,
+    "stage3_median_ae_ms": 8.999993801116934,
+    "stage3_p90_ae_ms": 44.599995136261015,
+    "stage4_mae_ms": 23.345609254945103,
+    "stage4_median_ae_ms": 14.000029563903782,
+    "stage4_p90_ae_ms": 25.000011682510358
+  },
+  "test_baseline_frame_metrics": {
+    "accuracy": 0.8647591098067987,
+    "macro_f1": 0.8557526513560084,
+    "weighted_f1": 0.8636489907436881,
+    "per_stage": {
+      "landing_window": {
+        "precision": 0.7596843615494978,
+        "recall": 1.0,
+        "f1-score": 0.8634325315939666,
+        "support": 1059.0
+      },
+      "braking": {
+        "precision": 0.8971273875770792,
+        "recall": 0.8910965043322379,
+        "f1-score": 0.8941017762122461,
+        "support": 6694.0
+      },
+      "propulsion": {
+        "precision": 0.7860525182953078,
+        "recall": 0.7315705128205128,
+        "f1-score": 0.7578335754305873,
+        "support": 7488.0
+      },
+      "recovery": {
+        "precision": 0.900007346998751,
+        "recall": 0.9154087580331789,
+        "f1-score": 0.9076427221872337,
+        "support": 13382.0
+      },
+      "accuracy": 0.8647591098067987,
+      "macro avg": {
+        "precision": 0.835717903605159,
+        "recall": 0.8845189437964824,
+        "f1-score": 0.8557526513560084,
+        "support": 28623.0
+      },
+      "weighted avg": {
+        "precision": 0.8643306447910574,
+        "recall": 0.8647591098067987,
+        "f1-score": 0.8636489907436881,
+        "support": 28623.0
+      }
+    }
+  },
+  "test_baseline_event_timing": {
+    "stage3_mae_ms": 31.274787667115078,
+    "stage3_median_ae_ms": 29.000014066696167,
+    "stage3_p90_ae_ms": 56.99999749660492,
+    "stage4_mae_ms": 70.05382469288013,
+    "stage4_median_ae_ms": 68.00001263618472,
+    "stage4_p90_ae_ms": 96.79999828338624
+  },
+  "ppt_target_macro_f1": 0.85,
+  "meets_ppt_f1_target": true,
+  "limitations": [
+    "Training frames come from dataset 5 because datasets 3, 4, and 7 do not share the same frame-level joint-angle schema.",
+    "Dataset 3 and most dataset 7 speeds exceed the 1.8-2.4 m/s training range.",
+    "The 30 ms landing window is an operational label around an instantaneous heel-strike event.",
+    "Evaluation is offline and uses a completed stride to calculate cycle_fraction.",
+    "Quality labels describe extraction reliability, not whether a runner has good or bad form."
+  ]
+}

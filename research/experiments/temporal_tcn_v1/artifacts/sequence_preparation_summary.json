@@ -1,0 +1,23 @@
+{
+  "experiment": "temporal_tcn_v1",
+  "output": "experiments/temporal_tcn_v1/artifacts/development_sequences_64.npz",
+  "sequences": 460,
+  "sequence_length": 64,
+  "features": 26,
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "forbidden_subjects_accessed": false,
+  "class_samples": {
+    "1": 1011,
+    "2": 4454,
+    "3": 5347,
+    "4": 18628
+  }
+}

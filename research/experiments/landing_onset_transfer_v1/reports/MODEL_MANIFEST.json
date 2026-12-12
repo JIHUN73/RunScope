@@ -1,0 +1,55 @@
+{
+  "status": "VIDEO_DOMAIN_TRANSFER_MODEL_FROZEN_DEVELOPMENT_ONLY",
+  "artifact": "experiments/landing_onset_transfer_v1/artifacts/landing_onset_transfer_v1.pt",
+  "artifact_sha256": "4a9e9992357147e0c310c948e2ef17dd670972738e059661abf5624f3f47a080",
+  "initialization": "experiments/landing_aux_v2/artifacts/landing_onset_laas_v2.pt",
+  "training_sequences": 460,
+  "development_subjects": [
+    "Subj05",
+    "Subj06",
+    "Subj07",
+    "Subj08",
+    "Subj09",
+    "Subj10",
+    "Subj12"
+  ],
+  "forbidden_test_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "forbidden_test_subjects_accessed": false,
+  "baseline_detected_start_metrics": {
+    "landing_f1": 0.29489291598023065,
+    "landing_precision": 0.29184782608695653,
+    "landing_recall": 0.29800221975582686,
+    "onset_mae_ms": 37.962732919254655,
+    "within_one_frame": 0.25869565217391305,
+    "within_two_frames": 0.3652173913043478
+  },
+  "development_subject_disjoint_oof_metrics": {
+    "landing_f1": 0.29741616272677296,
+    "landing_precision": 0.2946623093681917,
+    "landing_recall": 0.30022197558268593,
+    "onset_mae_ms": 34.05383022774327,
+    "within_one_frame": 0.2326086956521739,
+    "within_two_frames": 0.40217391304347827
+  },
+  "mean_fold_metrics": {
+    "landing_f1": 0.27079426154432185,
+    "landing_precision": 0.26872580044097966,
+    "landing_recall": 0.2729345945128628,
+    "onset_mae_ms": 42.331373142122295,
+    "within_one_frame": 0.21178326962417482,
+    "within_two_frames": 0.3521425285172705
+  },
+  "user_video_policy": {
+    "force_plate_required_for_inference": false,
+    "true_f1_available_without_ground_truth": false,
+    "output": "predicted visual contact onset, 30 ms landing window, and model confidence"
+  },
+  "limitations": [
+    "Development F1 uses public force-synchronized data and is not a user-video F1.",
+    "A video-only user cannot obtain true F1 without manual or sensor ground truth.",
+    "High-frame-rate side video is recommended for a 30 ms landing definition."
+  ]
+}

@@ -1,0 +1,12 @@
+*.log
+__pycache__/
+*.pyc
+*.apk
+*.db*
+*.key
+*.crt
+*.token
+.env
+.venv/
+.idea/
+*.zip

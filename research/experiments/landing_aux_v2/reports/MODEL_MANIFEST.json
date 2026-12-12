@@ -1,0 +1,43 @@
+{
+  "status": "AUXILIARY_ONSET_MODEL_TRAINED_NOT_FINAL_RUNNING_MODEL",
+  "artifact": "experiments/landing_aux_v2/artifacts/landing_onset_laas_v2.pt",
+  "artifact_sha256": "da8aed701d6228b60c4e2396962f29dc44cf273682175c3241d3a9ada8ef2bcb",
+  "epochs_fixed": 100,
+  "development_subjects": [
+    "PKFC",
+    "PKLP",
+    "PKLT",
+    "PKMT",
+    "PKRY"
+  ],
+  "sequences": 91,
+  "landing_sequences": 49,
+  "negative_sequences": 42,
+  "development_selected_threshold": 0.9199999999999999,
+  "oof_selected_threshold_metrics": {
+    "landing_f1": 0.7220630372492837,
+    "landing_precision": 0.8076923076923077,
+    "landing_recall": 0.6528497409326425,
+    "event_recall": 0.7959183673469388,
+    "negative_sequence_false_alarm_rate": 0.0,
+    "peak_onset_mae_ms": 18.030025482177734
+  },
+  "mean_subject_loso_metrics": {
+    "landing_f1": 0.7109520389503257,
+    "landing_precision": 0.7840909090909091,
+    "landing_recall": 0.653417066601867,
+    "event_recall": 0.8280952380952382,
+    "negative_sequence_false_alarm_rate": 0.0,
+    "peak_onset_mae_ms": 16.03509178161621
+  },
+  "locked_twente_test_subjects": [
+    "Subj04",
+    "Subj11"
+  ],
+  "locked_twente_test_subjects_accessed": false,
+  "limitations": [
+    "LAAS contains parkour landings rather than treadmill running.",
+    "Threshold selection uses development OOF predictions and is not a final test result.",
+    "A separate integration experiment must test transfer to video-derived running pose."
+  ]
+}

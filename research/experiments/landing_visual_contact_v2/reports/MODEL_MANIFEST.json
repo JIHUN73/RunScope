@@ -1,0 +1,59 @@
+{
+  "status": "DEVELOPMENT_OOF_MODEL_NO_NEW_TEST_CLAIM",
+  "experiment": "landing_visual_contact_v2",
+  "model_sha256": "4b3736823695b1abe4f0c06fef7a463ad2cc8e71216f2631da89c28ebcd0fa5d",
+  "development_subjects": [
+    "02",
+    "04",
+    "05",
+    "08",
+    "11",
+    "13",
+    "19",
+    "21",
+    "15",
+    "16"
+  ],
+  "forbidden_v1_test_subjects": [
+    "07",
+    "14"
+  ],
+  "forbidden_subjects_accessed": false,
+  "selected_threshold": 0.33999999999999997,
+  "selected_minimum_peak_distance_frames": 10,
+  "development_oof_metrics": {
+    "within_1_frames": {
+      "event_f1": 0.7047318611987381,
+      "event_precision": 0.7116916215355209,
+      "event_recall": 0.6979069040924711,
+      "matched_onset_mae_ms": 20.098478066248884,
+      "true_positive": 2234,
+      "false_positive": 905,
+      "false_negative": 967
+    },
+    "within_2_frames": {
+      "event_f1": 0.895583596214511,
+      "event_precision": 0.9044281618349793,
+      "event_recall": 0.886910340518588,
+      "matched_onset_mae_ms": 30.02230832452742,
+      "true_positive": 2839,
+      "false_positive": 300,
+      "false_negative": 362
+    },
+    "within_3_frames": {
+      "event_f1": 0.9570977917981073,
+      "event_precision": 0.9665498566422428,
+      "event_recall": 0.9478288034989066,
+      "matched_onset_mae_ms": 34.519885739397935,
+      "true_positive": 3034,
+      "false_positive": 105,
+      "false_negative": 167
+    }
+  },
+  "limitations": [
+    "Decoder selection and OOF reporting use the same development OOF predictions.",
+    "The v1 locked test was already observed and is not reused for v2 evaluation.",
+    "A new independent synchronized running source is required for another test F1.",
+    "Targets are kinematic visual-contact onsets, not force-plate contacts."
+  ]
+}

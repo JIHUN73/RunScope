@@ -1,0 +1,8 @@
+
+RunScope-Python/experiments/hybrid_v1/artifacts/hybrid_v1.json -text
+*.pt binary
+*.task binary
+*.joblib binary
+*.command text eol=lf
+team-macos.sh text eol=lf
+RunScope-Kotlin/android/gradlew text eol=lf

@@ -1,0 +1,270 @@
+{
+  "landing": {
+    "overview": {
+      "title": "착지할 때 발을 어디에 둘까",
+      "publisher": "Global Triathlon Network",
+      "url": "https://www.youtube.com/watch?v=_kGESn8ArrU&t=124s",
+      "kind": "overview",
+      "language": "영어",
+      "focus": "발이 몸에서 얼마나 떨어져 닿는지 설명해요."
+    },
+    "cues": {
+      "정강이가 수직에 가까움": "착지 때 무릎과 발목을 이은 선이 수직에 가까운지 보세요.",
+      "착지 순간 무릎이 골반 앞에 위치": "착지 때 무릎이 골반보다 앞에 있는지 보세요.",
+      "직전 프레임보다 뒤꿈치가 낮아짐": "골반을 기준으로 착지 직전과 착지 순간의 뒤꿈치 높이를 비교해 보세요."
+    },
+    "by_check": {
+      "정강이가 수직에 가까움": [
+        {
+          "title": "착지 순간 정강이 기울기",
+          "publisher": "아인즈 러닝랩",
+          "url": "https://www.youtube.com/watch?v=Lk_-EPnNBDc&t=48s",
+          "kind": "example",
+          "language": "한국어",
+          "focus": "양쪽 영상에서 발이 처음 닿을 때 각각 멈추고 무릎과 발목을 이은 선을 비교해 보세요."
+        },
+        {
+          "title": "발이 몸보다 멀리 앞에 닿는 경우",
+          "publisher": "닥터남_부상없이 달리기",
+          "url": "https://www.youtube.com/watch?v=sFwZ5AS-Vgc&t=29s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "발이 무릎보다 앞에 있는 경우에만 참고하세요."
+        },
+        {
+          "title": "측면에서 본 착지 전후 비교",
+          "publisher": "아인즈 러닝랩",
+          "url": "https://www.youtube.com/watch?v=JBuMriz3x5A&t=10s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "걸음 수보다 발이 닿을 때의 다리 위치를 살펴보세요."
+        }
+      ],
+      "착지 순간 무릎이 골반 앞에 위치": [
+        {
+          "title": "착지 때 골반과 무릎 위치",
+          "publisher": "아인즈 러닝랩",
+          "url": "https://www.youtube.com/watch?v=giPP97bjaGE&t=15s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "왼쪽으로 달리는 모습에서 디딘 쪽 무릎이 골반보다 얼마나 앞에 있는지 보세요."
+        }
+      ],
+      "직전 프레임보다 뒤꿈치가 낮아짐": [
+        {
+          "title": "착지 직전 뒤꿈치 움직임",
+          "publisher": "몬스터한_마라톤이야기",
+          "url": "https://www.youtube.com/watch?v=UgoEiVgt1hE&t=19s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "19~20초에 앞발이 내려오는 동안 골반과 뒤꿈치 사이의 높이 차이를 보세요."
+        }
+      ]
+    }
+  },
+  "braking": {
+    "overview": {
+      "title": "발을 디딘 뒤 무릎의 움직임",
+      "publisher": "Movement Science",
+      "url": "https://www.youtube.com/watch?v=h_qEYxM1mp4&t=389s",
+      "kind": "overview",
+      "language": "영어",
+      "focus": "착지부터 체중이 실릴 때까지 무릎이 굽혀지는 과정을 설명해요."
+    },
+    "cues": {
+      "제동 중 무릎 굽힘": "착지 후 무릎이 얼마나 굽혀지는지 보세요.",
+      "착지보다 골반이 낮아짐": "착지와 제동 장면에서 발목부터 골반까지의 높이를 비교해 보세요.",
+      "착지보다 무릎이 발목 앞으로 이동": "착지 후 무릎이 발목을 기준으로 얼마나 앞으로 움직이는지 보세요."
+    },
+    "by_check": {
+      "제동 중 무릎 굽힘": [
+        {
+          "title": "착지 후 무릎 굽힘",
+          "publisher": "Dan Stoner",
+          "url": "https://www.youtube.com/watch?v=MTXi7JpAYFU&t=4s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "5~7초에 같은 발을 따라가며 무릎이 가장 많이 굽혀질 때를 찾아보세요."
+        },
+        {
+          "title": "착지 순간의 무릎 각도",
+          "publisher": "아인즈 러닝랩",
+          "url": "https://www.youtube.com/watch?v=UnGPNbUB5fc&t=41s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "영상은 처음 닿을 때의 각도를 보여줘요. 앱은 그 뒤 가장 많이 굽힌 순간을 봐요."
+        }
+      ],
+      "착지보다 골반이 낮아짐": [
+        {
+          "title": "골반 높이 변화",
+          "publisher": "몬스터한_마라톤이야기",
+          "url": "https://www.youtube.com/watch?v=UgoEiVgt1hE&t=20s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "20~21초에 디딘 발목을 기준으로 골반 높이가 어떻게 달라지는지 보세요."
+        }
+      ],
+      "착지보다 무릎이 발목 앞으로 이동": [
+        {
+          "title": "발목을 지나는 무릎",
+          "publisher": "아인즈 러닝랩",
+          "url": "https://www.youtube.com/watch?v=giPP97bjaGE&t=16s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "16초부터 왼쪽으로 달리는 모습에서 발목에 비해 무릎이 앞으로 움직이는지 보세요."
+        }
+      ]
+    }
+  },
+  "propulsion": {
+    "overview": {
+      "title": "지면을 밀고 발을 떼는 동작",
+      "publisher": "Fredrik Zillén",
+      "url": "https://www.youtube.com/watch?v=Rx_bJ1z0p1k&t=232s",
+      "kind": "overview",
+      "language": "영어",
+      "focus": "고관절을 이용해 지면을 미는 원리를 설명해요."
+    },
+    "cues": {
+      "발목이 골반 뒤에 위치": "추진 중간에 지면을 미는 쪽 발목이 골반 뒤에 있는지 보세요.",
+      "제동 장면보다 무릎이 펴짐": "제동 때보다 추진 중간에 무릎이 더 펴지는지 보세요.",
+      "뒤꿈치가 발끝보다 높이 위치": "추진 중간에 지면을 미는 쪽 뒤꿈치가 발끝보다 높은지 보세요."
+    },
+    "by_check": {
+      "발목이 골반 뒤에 위치": [
+        {
+          "title": "골반 뒤로 이동하는 발목",
+          "publisher": "몬스터한_마라톤이야기",
+          "url": "https://www.youtube.com/watch?v=UgoEiVgt1hE&t=21s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "21~22초에 땅을 밀고 있는 다리의 발목과 골반 위치를 비교해 보세요."
+        },
+        {
+          "title": "관절선으로 보는 뒷다리 위치",
+          "publisher": "JP Gloria",
+          "url": "https://www.youtube.com/watch?v=bgpbWzZxMUU&t=45s",
+          "kind": "supplement",
+          "language": "영어",
+          "focus": "45초의 파란 선을 따라 골반과 발목을 찾아보세요. 앱의 추진 장면보다 늦은 시점이에요."
+        }
+      ],
+      "제동 장면보다 무릎이 펴짐": [
+        {
+          "title": "지면을 밀 때 무릎 펴기",
+          "publisher": "Dan Stoner",
+          "url": "https://www.youtube.com/watch?v=MTXi7JpAYFU&t=6s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "6~8초에 체중을 받은 다리가 뒤로 가면서 무릎 각도가 어떻게 달라지는지 보세요."
+        },
+        {
+          "title": "고관절과 무릎, 발목이 펴지는 순서",
+          "publisher": "엔듀로레이스",
+          "url": "https://www.youtube.com/watch?v=lmgS1YoT5V4&t=46s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "46초부터 세 관절이 함께 움직이는 모습을 참고하세요. 무릎을 완전히 펼 필요는 없어요."
+        },
+        {
+          "title": "피치에서 달리기로 이어지는 리듬",
+          "publisher": "썬코치",
+          "url": "https://www.youtube.com/watch?v=kSw1nl20l2w&t=34s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "지면을 밀고 다음 걸음으로 이어지는 타이밍을 보세요."
+        }
+      ],
+      "뒤꿈치가 발끝보다 높이 위치": [
+        {
+          "title": "추진할 때 뒤꿈치와 발끝 높이",
+          "publisher": "Peter Larson",
+          "url": "https://www.youtube.com/watch?v=G88UqucmRCQ&t=6s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "6~7초에 앞쪽이 지면에 남아 있는 동안 뒤꿈치가 들리는 모습을 보세요."
+        }
+      ]
+    }
+  },
+  "recovery": {
+    "overview": {
+      "title": "무릎과 뒤꿈치를 움직이는 러닝 드릴",
+      "publisher": "Global Triathlon Network",
+      "url": "https://www.youtube.com/watch?v=aulXzoCCxc8&t=36s",
+      "kind": "overview",
+      "language": "영어",
+      "focus": "무릎과 뒤꿈치를 움직이는 두 가지 드릴을 소개해요."
+    },
+    "cues": {
+      "회복 시작보다 발목이 앞으로 이동": "골반을 기준으로 회복 시작과 중간의 발목 위치를 앞뒤로 비교해 보세요.",
+      "회복 시작보다 무릎이 앞으로 이동": "골반을 기준으로 회복 시작과 중간의 무릎 위치를 앞뒤로 비교해 보세요.",
+      "회복 시작보다 뒤꿈치가 올라감": "골반을 기준으로 회복 시작과 중간의 뒤꿈치 높이를 비교해 보세요."
+    },
+    "by_check": {
+      "회복 시작보다 발목이 앞으로 이동": [
+        {
+          "title": "발을 뗀 뒤 발목의 움직임",
+          "publisher": "런업TV",
+          "url": "https://www.youtube.com/watch?v=GpQ21f1b-cg&t=210s",
+          "kind": "example",
+          "language": "한국어",
+          "focus": "3분 35초의 화살표를 따라 골반 뒤에 있던 발목이 앞으로 오는 경로를 보세요."
+        },
+        {
+          "title": "스킵에서 다리가 그리는 궤적",
+          "publisher": "베가베리 러닝",
+          "url": "https://www.youtube.com/watch?v=zl5dl5rCQqU&t=14s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "발목이 원을 그리며 돌아오는 경로만 참고하세요."
+        }
+      ],
+      "회복 시작보다 무릎이 앞으로 이동": [
+        {
+          "title": "앞으로 이동하는 무릎",
+          "publisher": "러디스캇",
+          "url": "https://www.youtube.com/watch?v=OTbuaLgfv_U&t=10s",
+          "kind": "example",
+          "language": "슬로모션",
+          "focus": "10~12초에 뒤쪽에 있던 다리의 무릎이 골반 쪽으로 돌아오는 모습을 보세요."
+        },
+        {
+          "title": "무릎을 올리는 A스킵 연습",
+          "publisher": "COMPORT 컴포트",
+          "url": "https://www.youtube.com/watch?v=HPFhLNnG3g4&t=58s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "리듬을 익히는 연습이에요. 앱은 무릎이 앞으로 이동했는지 봐요."
+        },
+        {
+          "title": "옆에서 보는 A스킵",
+          "publisher": "핏불짐 판교",
+          "url": "https://www.youtube.com/watch?v=d_q3rrNslgs&t=33s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "다리를 앞으로 들어 올리는 움직임을 참고하세요."
+        }
+      ],
+      "회복 시작보다 뒤꿈치가 올라감": [
+        {
+          "title": "백피치 때 뒤꿈치 움직임",
+          "publisher": "키폰러닝",
+          "url": "https://www.youtube.com/watch?v=Grn0I4ieJqk&t=279s",
+          "kind": "drill",
+          "language": "한국어",
+          "focus": "4분 54초부터 뒤꿈치가 올라가는 방향을 보세요. 실제로 달릴 때 높이까지 따라 할 필요는 없어요."
+        },
+        {
+          "title": "뒤꿈치를 당기는 피치 연습",
+          "publisher": "이랜서 TV",
+          "url": "https://www.youtube.com/watch?v=0sd2chxenpA&t=84s",
+          "kind": "supplement",
+          "language": "한국어",
+          "focus": "무릎을 앞에 내지 않는 변형이에요. 뒤꿈치가 올라가는 방향만 보세요."
+        }
+      ]
+    }
+  }
+}

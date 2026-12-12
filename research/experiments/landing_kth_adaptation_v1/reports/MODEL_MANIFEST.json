@@ -1,0 +1,114 @@
+{
+  "status": "KTH_DOMAIN_ADAPTATION_VALIDATED_ON_PSEUDO_LABELS_NO_FORCE_F1_CLAIM",
+  "model_sha256": "ce9d35fff3e94863da81056ffff335c32a901553b280eb2feca77478d62fe381",
+  "initialized_from_frozen_v2_sha256": "4b3736823695b1abe4f0c06fef7a463ad2cc8e71216f2631da89c28ebcd0fa5d",
+  "training_videos": 23,
+  "validation_videos": 31,
+  "training_windows": 133,
+  "selected_threshold": 0.59,
+  "selected_minimum_peak_distance_frames": 10,
+  "validation_pseudo_label_agreement": {
+    "within_1_frames": {
+      "pseudo_label_agreement_f1": 0.7790368271954674,
+      "precision": 0.7412398921832885,
+      "recall": 0.8208955223880597,
+      "matched_onset_mae_ms": 7.757575757575757,
+      "true_positive": 275,
+      "false_positive": 96,
+      "false_negative": 60
+    },
+    "within_2_frames": {
+      "pseudo_label_agreement_f1": 0.7988668555240793,
+      "precision": 0.7601078167115903,
+      "recall": 0.8417910447761194,
+      "matched_onset_mae_ms": 9.21985815602837,
+      "true_positive": 282,
+      "false_positive": 89,
+      "false_negative": 53
+    },
+    "within_3_frames": {
+      "pseudo_label_agreement_f1": 0.801699716713881,
+      "precision": 0.7628032345013477,
+      "recall": 0.844776119402985,
+      "matched_onset_mae_ms": 9.540636042402827,
+      "true_positive": 283,
+      "false_positive": 88,
+      "false_negative": 52
+    }
+  },
+  "frozen_v2_original_decoder_pseudo_label_agreement": {
+    "within_1_frames": {
+      "pseudo_label_agreement_f1": 0.8170731707317073,
+      "precision": 0.6907216494845361,
+      "recall": 1.0,
+      "matched_onset_mae_ms": 0.0,
+      "true_positive": 335,
+      "false_positive": 150,
+      "false_negative": 0
+    },
+    "within_2_frames": {
+      "pseudo_label_agreement_f1": 0.8170731707317073,
+      "precision": 0.6907216494845361,
+      "recall": 1.0,
+      "matched_onset_mae_ms": 0.0,
+      "true_positive": 335,
+      "false_positive": 150,
+      "false_negative": 0
+    },
+    "within_3_frames": {
+      "pseudo_label_agreement_f1": 0.8170731707317073,
+      "precision": 0.6907216494845361,
+      "recall": 1.0,
+      "matched_onset_mae_ms": 0.0,
+      "true_positive": 335,
+      "false_positive": 150,
+      "false_negative": 0
+    }
+  },
+  "frozen_v2_validation_tuned_decoder": {
+    "threshold": 0.33999999999999997,
+    "minimum_peak_distance_frames": 10,
+    "metrics": {
+      "within_1_frames": {
+        "pseudo_label_agreement_f1": 0.8170731707317073,
+        "precision": 0.6907216494845361,
+        "recall": 1.0,
+        "matched_onset_mae_ms": 0.0,
+        "true_positive": 335,
+        "false_positive": 150,
+        "false_negative": 0
+      },
+      "within_2_frames": {
+        "pseudo_label_agreement_f1": 0.8170731707317073,
+        "precision": 0.6907216494845361,
+        "recall": 1.0,
+        "matched_onset_mae_ms": 0.0,
+        "true_positive": 335,
+        "false_positive": 150,
+        "false_negative": 0
+      },
+      "within_3_frames": {
+        "pseudo_label_agreement_f1": 0.8170731707317073,
+        "precision": 0.6907216494845361,
+        "recall": 1.0,
+        "matched_onset_mae_ms": 0.0,
+        "true_positive": 335,
+        "false_positive": 150,
+        "false_negative": 0
+      }
+    }
+  },
+  "adapted_minus_tuned_baseline_f1": {
+    "within_1_frames": -0.03803634353623986,
+    "within_2_frames": -0.018206315207627943,
+    "within_3_frames": -0.015373454017826305
+  },
+  "prior_locked_test_data_accessed": false,
+  "kth_official_test_data_accessed": false,
+  "post_validation_retraining_performed": false,
+  "limitations": [
+    "Validation targets are teacher/ankle consensus pseudo-labels, not manual or force-plate contacts.",
+    "Pseudo-label agreement is not an independent biomechanical accuracy score.",
+    "An untouched manually annotated or synchronized test video is still required for a true F1 claim."
+  ]
+}

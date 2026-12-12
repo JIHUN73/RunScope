@@ -1,0 +1,35 @@
+{
+  "status": "MODEL_AND_DECODER_FROZEN_BEFORE_TEST",
+  "model_sha256": "f9cab2a40ca199a280b2218565de7b89b9f711a0f79dfb5988b5120a05c91231",
+  "train_subjects": [
+    "02",
+    "04",
+    "05",
+    "08",
+    "11",
+    "13",
+    "19",
+    "21"
+  ],
+  "validation_subjects": [
+    "15",
+    "16"
+  ],
+  "locked_test_subjects_not_accessed_during_selection": [
+    "07",
+    "14"
+  ],
+  "selected_threshold": 0.8599999999999999,
+  "selected_minimum_peak_distance_frames": 7,
+  "validation_metrics": {
+    "event_f1_within_one_frame": 0.5808429118773947,
+    "event_precision_within_one_frame": 0.5795107033639144,
+    "event_recall_within_one_frame": 0.5821812596006144,
+    "matched_onset_mae_ms": 14.687774846086192,
+    "true_positive": 379,
+    "false_positive": 275,
+    "false_negative": 272,
+    "truth_events": 651,
+    "predicted_events": 654
+  }
+}
