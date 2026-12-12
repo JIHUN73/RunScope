@@ -2,7 +2,7 @@
 
 > 통합본에서는 최상위 폴더의 `prepare.py`를 먼저 실행하세요. 실행 순서는 [시작 안내](../QUICKSTART.md)를 참고하세요. 예시 장면은 단계별 도식으로 교체했습니다.
 
-Android 기기에서 러닝 영상을 분석하는 독립 프로젝트입니다. 패키지 ID는 `app.runscope.mobile.ondevice`입니다. 기존 RunScope 앱과 함께 설치할 수 있고 기록은 분리됩니다. 이 버전은 ARM64 Android 8.0 이상을 대상으로 하는 내부 검증용 빌드입니다.
+Android 기기에서 러닝 영상을 분석하는 독립 프로젝트입니다. 패키지 ID는 `app.runscope.mobile.ondevice`입니다. 기존 RunScope 앱과 함께 설치할 수 있고 기록은 분리됩니다. 이 버전은 ARM64 또는 x86_64 Android 8.0 이상을 대상으로 하는 내부 검증용 빌드입니다.
 
 ## 사용 방법
 
@@ -26,7 +26,7 @@ Android 기기에서 러닝 영상을 분석하는 독립 프로젝트입니다.
 
 ## 빌드와 검증
 
-ndk-build가 경로를 올바르게 읽을 수 있도록 공백이 없는 경로에 프로젝트를 풉니다. JDK 17, Android SDK 35, NDK 29.0.14206865를 준비하고 Android Studio에서 이 디렉터리를 엽니다. 명령줄에서는 SDK 경로를 ANDROID_HOME 또는 local.properties로 지정합니다. 처음 빌드할 때 Gradle 의존성 다운로드가 필요할 수 있습니다.
+ndk-build가 경로를 올바르게 읽을 수 있도록 공백이 없는 경로에 프로젝트를 풉니다. JDK 17, Android SDK Platform 36, NDK 29.0.14206865를 준비하고 Android Studio에서 이 디렉터리를 엽니다. 명령줄에서는 SDK 경로를 ANDROID_HOME 또는 local.properties로 지정합니다. 처음 빌드할 때 Gradle 의존성 다운로드가 필요할 수 있습니다.
 
 ```sh
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

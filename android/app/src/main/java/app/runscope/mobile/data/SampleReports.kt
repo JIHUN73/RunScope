@@ -88,10 +88,10 @@ object SampleReports {
         subtitle = "영상에서 찾은 보폭 89개 · 30.09 fps",
         strideLabel = "대표 보폭 T007",
         scenes = listOf(
-            Scene(Phase.LANDING, SceneImage.Resource(R.drawable.run_a_landing), Evidence.Timing(74, 2460, 73..75)),
-            Scene(Phase.BRAKING, SceneImage.Resource(R.drawable.run_a_braking), Evidence.Timing(77, 2559)),
-            Scene(Phase.PROPULSION, SceneImage.Resource(R.drawable.run_a_propulsion), Evidence.Timing(81, 2692)),
-            Scene(Phase.RECOVERY, SceneImage.Resource(R.drawable.run_a_recovery), Evidence.Timing(90, 2992)),
+            Scene(Phase.LANDING, SceneImage.Resource(R.drawable.form_landing), Evidence.Timing(74, 2460, 73..75)),
+            Scene(Phase.BRAKING, SceneImage.Resource(R.drawable.form_braking), Evidence.Timing(77, 2559)),
+            Scene(Phase.PROPULSION, SceneImage.Resource(R.drawable.form_propulsion), Evidence.Timing(81, 2692)),
+            Scene(Phase.RECOVERY, SceneImage.Resource(R.drawable.form_recovery), Evidence.Timing(90, 2992)),
         ),
     )
 
@@ -101,10 +101,10 @@ object SampleReports {
         subtitle = "영상에서 찾은 보폭 91개 · 30.11 fps",
         strideLabel = "대표 보폭 T046",
         scenes = listOf(
-            Scene(Phase.LANDING, SceneImage.Resource(R.drawable.run_b_landing), Evidence.Timing(492, 16340, 491..493)),
-            Scene(Phase.BRAKING, SceneImage.Resource(R.drawable.run_b_braking), Evidence.Timing(495, 16439)),
-            Scene(Phase.PROPULSION, SceneImage.Resource(R.drawable.run_b_propulsion), Evidence.Timing(498, 16539)),
-            Scene(Phase.RECOVERY, SceneImage.Resource(R.drawable.run_b_recovery), Evidence.Timing(506, 16805)),
+            Scene(Phase.LANDING, SceneImage.Resource(R.drawable.form_landing), Evidence.Timing(492, 16340, 491..493)),
+            Scene(Phase.BRAKING, SceneImage.Resource(R.drawable.form_braking), Evidence.Timing(495, 16439)),
+            Scene(Phase.PROPULSION, SceneImage.Resource(R.drawable.form_propulsion), Evidence.Timing(498, 16539)),
+            Scene(Phase.RECOVERY, SceneImage.Resource(R.drawable.form_recovery), Evidence.Timing(506, 16805)),
         ),
     )
 

@@ -11,13 +11,13 @@ android {
     externalNativeBuild { ndkBuild { path = file("src/main/jni/Android.mk") } }
     androidResources { noCompress += listOf("task","onnx") }
     namespace = "app.runscope.mobile"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "app.runscope.mobile.ondevice"
-        ndk { abiFilters += listOf("arm64-v8a") }
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 21
         versionName = "0.12.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

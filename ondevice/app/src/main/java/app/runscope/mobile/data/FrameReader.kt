@@ -2,6 +2,7 @@ package app.runscope.mobile.data
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
 import android.graphics.ImageFormat
 import android.media.*
 import android.os.SystemClock
@@ -24,7 +25,7 @@ internal object FrameReader {
         val scale=min(1.0,960.0/max(box.width(),box.height()))
         fun size(d:Int)=max(2,round(d*scale/2).toInt()*2)
         val swap=rotation==90 || rotation==270
-        val bitmap=Bitmap.createBitmap(size(if(swap)box.height() else box.width()),
+        val bitmap=createBitmap(size(if(swap)box.height() else box.width()),
             size(if(swap)box.width() else box.height()),Bitmap.Config.ARGB_8888)
         val (y,u,v)=img.planes
         if(!convert(bitmap,y.buffer.slice(),u.buffer.slice(),v.buffer.slice(),

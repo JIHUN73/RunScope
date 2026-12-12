@@ -1,14 +1,17 @@
-# RunScope 무선 모의 분석 앱
+# RunScope Team Android 앱
 
-> 통합본에서는 최상위 폴더의 `prepare.py`를 먼저 실행하세요. 실행 순서는 [시작 안내](../../../QUICKSTART.md)를 참고하세요. 예시 장면은 단계별 도식으로 교체했습니다.
+[팀 시연판 설치](../../README.md) · [서버 설정](../../RunScope-Server/docs/SETUP.md) · [분석 결과](../../RunScope-Server/docs/DATA_CONTRACT.md)
 
-이 PC에서 빌드한 app-debug.apk를 휴대폰에 설치합니다. PC와 휴대폰을 같은 Wi-Fi에 연결하거나 휴대폰에서 개인 핫스팟을 켜고 PC를 연결합니다. PC에서 RunScope-Server/start_wifi.bat을 실행합니다. 앱에서 영상과 속도를 입력한 뒤 모의 분석을 시작합니다. 최초 요청 때 PC 창에 나타난 주소가 내 휴대폰이면 Y와 Enter를 누릅니다. 15초가 지나면 앱에서 다시 시도합니다.
+이 앱은 선택한 영상과 트레드밀 속도를 PC로 보내 분석합니다. 판독이 가능하면 대표 보폭의 착지, 제동, 추진, 회복 장면과 체크 결과를 표시합니다. 보류된 경우에는 재촬영이나 영상 선택에 필요한 안내를 표시합니다.
 
-앱은 서버의 예시 A 수치와 내장 이미지를 표시합니다. 메모와 리포트는 기기에 저장하며 처리 후 서버 기록 삭제를 요청합니다. 연결 중단 시 삭제가 지연되거나 서버에 남을 수 있습니다. 실제 분석 기능은 포함되지 않습니다.
+## Android Studio 에뮬레이터
 
-빌드 PC의 RunScope-Server 가상환경에서 python wifi.py --prepare 를 실행한 뒤 Windows JDK 17 및 Android SDK 35로 gradlew.bat "-Pandroid.overridePathCheck=true" assembleDebug 를 실행하세요. APK에는 해당 PC의 공개 인증서가 포함됩니다. 기기 식별 값은 최초 실행 시 생성됩니다. 다른 PC나 새 인증서를 사용하면 다시 빌드합니다.
-## Android Studio 가상 기기
-PC에서 RunScope-Server/start_emulator.bat을 실행하고 이 android 폴더를 Android Studio로 엽니다. Gradle JDK는 17을 사용합니다. Pixel_5를 선택하고 app을 Run합니다. 갤러리에서 영상을 선택하고 속도를 넣은 후 모의 분석을 시작하면 앱이 가상 기기에서 https://10.0.2.2:8445 로 자동 연결합니다. 실제 휴대폰은 기존 Wi-Fi 탐색을 사용합니다. PC 인증서가 바뀌면 앱을 다시 빌드하세요.
+1. 저장소 최상위에서 `prepare.py`를 실행하고 `team8`의 `01_SETUP`으로 설치한 뒤 `02_START`로 서버와 앱을 실행합니다.
+2. **영상 준비**에서 PC 영상 또는 가상 기기 갤러리의 영상을 선택합니다. PC 영상은 파일명과 메타데이터로 확인하고 갤러리 영상은 재생해 확인할 수 있습니다.
+3. 속도를 입력하고 분석을 시작합니다. 앱은 `https://10.0.2.2:8445`를 통해 같은 PC의 서버에 연결합니다.
 
-### 에뮬레이터에서 PC 영상 사용
-영상 준비 → PC에서 영상 선택 → 파일명 → 속도 입력 → 모의 분석 시작. 원본을 가상 기기로 전송하지 않습니다. PC 영상은 파일명과 길이·해상도를 표시하며 재생 미리보기는 갤러리 선택에서만 가능합니다.
+## 실제 휴대폰
+
+Windows에서 [Wi-Fi 안내](../../RunScope-Server/docs/WIFI.md)를 따릅니다. APK에는 빌드한 PC의 공개 인증서가 들어갑니다. PC나 인증서를 교체하면 다시 빌드합니다. 메모와 리포트는 기기에 저장되며 처리 후 서버에 삭제를 요청합니다. 연결이 끊기면 서버에 기록이 남을 수 있습니다.
+
+직접 빌드할 때는 JDK 17 또는 21과 Android SDK Platform 36을 준비합니다. 서버 가상환경에서 `python wifi.py --prepare`로 인증서를 생성한 뒤 이 폴더에서 Windows는 `gradlew.bat assembleDebug`, macOS는 `sh gradlew assembleDebug`를 실행합니다. 공개 인증서 경로는 `RUNSCOPE_PAIR_CERT`로 지정할 수 있습니다.

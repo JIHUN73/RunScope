@@ -135,7 +135,8 @@ internal class PcClient(private val context: Context) : AnalysisClient {
                     }
                     job = key
                     if (onAccepted != null) withContext(NonCancellable) {
-                        if (!prefs.edit().putString("owner-$key",http.sessionId).commit())
+                        val owner = prefs.edit().putString("owner-$key", http.sessionId)
+                        if (!owner.commit())
                             throw AnalysisFailure(AnalysisErrorCode.STORAGE_ERROR)
                         onAccepted(key)
                         tracked = true

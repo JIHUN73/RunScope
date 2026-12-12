@@ -21,12 +21,12 @@ tasks.named("preBuild") {
 android {
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/wifiAssets"))
     namespace = "app.runscope.mobile"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "app.runscope.mobile.team"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 10
         versionName = "0.5.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -1,6 +1,6 @@
 # RunScope 시작 안내
 
-저장소를 복제하거나 압축을 풀고 `prepare.py`가 보이는 최상위 폴더에서 시작합니다. 공백이 없는 경로를 권장합니다. Android Studio, JDK 17, Android SDK 35를 준비하고 명령줄 빌드 시 SDK 경로를 `ANDROID_HOME`에 지정하세요.
+저장소를 복제하거나 압축을 풀고 `prepare.py`가 보이는 최상위 폴더에서 시작합니다. 공백이 없는 경로를 권장합니다. Android Studio, JDK 17, Android SDK Platform 36를 준비하고 명령줄 빌드 시 SDK 경로를 `ANDROID_HOME`에 지정하세요.
 
 ## 1. 모델 준비
 
@@ -16,7 +16,7 @@ Windows에서는 `python3` 대신 `py -3.13`을 씁니다. 처음 실행할 때 
 | 구분 | PC 연동 | 독립 실행 |
 | --- | --- | --- |
 | 폴더 | `android/` | `ondevice/` |
-| 기기 | Android 8.0 이상 | Android 8.0 이상 ARM64 |
+| 기기 | Android 8.0 이상 | Android 8.0 이상 ARM64 또는 x86_64 |
 | 추가 준비 | PC에 Python 3.13 64비트 | Android NDK 29.0.14206865 |
 | macOS·Linux 빌드 | `sh gradlew -PrunscopeUsb=true :app:assembleDebug` | `sh gradlew :app:assembleDebug` |
 | Windows 빌드 | `.\gradlew.bat -PrunscopeUsb=true :app:assembleDebug` | `.\gradlew.bat :app:assembleDebug` |

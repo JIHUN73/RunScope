@@ -16,13 +16,13 @@ android {
         }
     }
     namespace = "app.runscope.mobile"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = if (usb) "app.runscope.mobile.usb" else "app.runscope.mobile"
         buildConfigField("boolean", "USB_ANALYSIS", usb.toString())
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 22
         versionName = "0.13.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

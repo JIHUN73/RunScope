@@ -2,6 +2,7 @@ package app.runscope.mobile.data
 
 import android.content.Context
 import android.graphics.*
+import androidx.core.graphics.scale
 import android.media.MediaCodec
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.tasks.core.BaseOptions
@@ -32,7 +33,7 @@ private class Capture {
         width=bitmap.width
         height=bitmap.height
         val ratio=min(1.0,400.0/max(width,height))
-        val thumb=Bitmap.createScaledBitmap(bitmap,max(1,round(width*ratio).toInt()),max(1,round(height*ratio).toInt()),true)
+        val thumb=bitmap.scale(max(1,round(width*ratio).toInt()),max(1,round(height*ratio).toInt()),true)
         pictures+=jpeg(thumb,88)
         if(thumb!==bitmap)thumb.recycle()
         // MPImage owns its bitmap. Keep the decoder's copy for possible repeated timestamps.

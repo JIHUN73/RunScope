@@ -85,7 +85,7 @@ Finder에서 실행 권한 문제가 발생하면 위의 Terminal 명령을 순�
 
 ### RunScope-Python
 
-Python 팀원이 만든 분석 코드의 기준은 `codex/mobile-video-analysis` 브랜치의 `f78a05e`입니다. 3차 배포본에는 실행에 필요한 파일을 선별해 포함했습니다.
+3차 배포본의 분석 코드는 [RunScope-Python](RunScope-Python/)에 있습니다. 실행에 필요한 파일을 선별해 포함했습니다.
 
 | 구분 | 파일과 역할 |
 |---|---|
@@ -139,7 +139,7 @@ FastAPI는 Kotlin 앱의 요청을 받아 분석 작업을 관리하고 Python�
 - **Windows 10/11 x64**에는 Python 3.13 x64(Tcl/Tk·pip·Python Launcher 포함)와 OpenSSL이 포함된 Git for Windows를 설치하세요. [Python for Windows](https://www.python.org/downloads/windows/) · [Git for Windows](https://git-scm.com/downloads/win)
 - **macOS 14 이상 Apple Silicon**에는 Tcl/Tk와 pip가 포함된 Python 3.13 설치 프로그램을 사용하세요. Terminal과 Python은 Apple Silicon 네이티브 모드로 실행합니다. 인증서는 기본으로 `/usr/bin/openssl`을 사용합니다. [Python for macOS](https://www.python.org/downloads/macos/)
 - **공통**으로 JDK 17을 권장합니다. `JAVA_HOME`을 직접 지정할 경우 JDK의 홈 폴더를 입력하세요. [JDK 다운로드](https://adoptium.net/)
-- SDK Manager에서 Android SDK Platform 35, Build-Tools 35.0.0, Platform-Tools, Android Emulator를 설치합니다. 기기 이미지로 Windows는 **x86_64**, Apple Silicon Mac은 **ARM 64 v8a**를 선택합니다. API 33 이상을 사용하고 SDK 라이선스에 동의하세요. [Android Studio](https://developer.android.com/studio)
+- SDK Manager에서 Android SDK Platform 36, Build-Tools 35.0.0, Platform-Tools, Android Emulator를 설치합니다. 기기 이미지로 Windows는 **x86_64**, Apple Silicon Mac은 **ARM 64 v8a**를 선택합니다. API 33 이상을 사용하고 SDK 라이선스에 동의하세요. [Android Studio](https://developer.android.com/studio)
 - Device Manager → Create Virtual Device에서 Pixel 기기와 설치한 이미지를 선택해 가상 기기를 만들고 한 번 부팅하세요. SDK 기본 경로는 macOS의 `~/Library/Android/sdk`와 Windows의 사용자 Android SDK 폴더 또는 `C:\Android\Sdk`입니다. 다른 경로를 사용하면 `ANDROID_HOME`을 지정하세요.
 
 ## 오류 해결과 보관

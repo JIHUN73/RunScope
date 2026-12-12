@@ -2,7 +2,7 @@
 
 > 통합본에서는 최상위 폴더의 `prepare.py`를 먼저 실행하세요. 실행 순서는 [시작 안내](../../QUICKSTART.md)를 참고하세요. 연구 기록의 원본 영상과 개별 관측 자료는 별도 준비가 필요합니다.
 
-발표 버전은 `codex/mobile-video-analysis` 브랜치의 **Compose 앱**이다. Android에서 영상을 고르면 USB로 연결된 Mac이 자세를 분석하고, 앱에 최고·최저 보폭과 각 장면의 점수·체크리스트를 돌려준다. 실제 기기와 Android Studio 에뮬레이터 모두 사용할 수 있다.
+이 문서는 발표 당시의 **Compose 앱**과 Mac 분석 환경을 설명한다. 현재 PC 연동 앱은 [Android 안내](../../android/README.md)를 참고한다. Android에서 영상을 고르면 USB로 연결된 Mac이 자세를 분석하고, 앱에 최고·최저 보폭과 각 장면의 점수·체크리스트를 돌려준다. 실제 기기와 Android Studio 에뮬레이터 모두 사용할 수 있다.
 
 ## 1. 최초 설치
 

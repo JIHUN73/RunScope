@@ -75,7 +75,7 @@ RunScope의 측면 러닝 자세 분석 앱 프로토타입입니다. 홈의 **�
 
 Android Studio에서 이 디렉터리를 열어 `app`을 실행합니다. 앱 ID는 `app.runscope.mobile`이며 Android 8.0(API 26)부터 설치할 수 있습니다.
 
-JDK 17 또는 21과 Android SDK Platform 35를 사용합니다. SDK 위치는 `ANDROID_HOME` 또는 이 디렉터리의 `local.properties`에 있는 `sdk.dir`로 지정합니다.
+JDK 17 또는 21과 Android SDK Platform 36를 사용합니다. SDK 위치는 `ANDROID_HOME` 또는 이 디렉터리의 `local.properties`에 있는 `sdk.dir`로 지정합니다.
 
 ```sh
 sh ./gradlew testDebugUnitTest assembleDebug lintDebug

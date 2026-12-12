@@ -49,7 +49,7 @@ def env():
     default_sdks = [LOCAL/"Android/Sdk", "C:/Android/Sdk"] if WINDOWS else [Path.home()/"Library/Android/sdk"]
     sdk = find("Android SDK", [os.getenv("ANDROID_HOME"),os.getenv("ANDROID_SDK_ROOT"),
         *default_sdks], lambda d: all((d/x).is_file() for x in
-        (f"platform-tools/adb{EXE}",f"emulator/emulator{EXE}","platforms/android-35/android.jar")))
+        (f"platform-tools/adb{EXE}",f"emulator/emulator{EXE}","platforms/android-36/android.jar")))
     if not (sdk/f"build-tools/35.0.0/aapt2{EXE}").is_file():
         raise RuntimeError("Android SDK Build-Tools 설치 필요")
     os.environ.update(ANDROID_HOME=str(sdk),ANDROID_SDK_ROOT=str(sdk))

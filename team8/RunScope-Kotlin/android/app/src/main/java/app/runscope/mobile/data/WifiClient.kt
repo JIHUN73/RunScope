@@ -1,6 +1,8 @@
 package app.runscope.mobile.data
 
 import android.content.Context
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import kotlinx.coroutines.*
 import org.json.JSONObject
 import java.io.File
@@ -16,8 +18,8 @@ internal class WifiClient(private val context: Context) : AnalysisClient {
 
     private val pair by lazy {
         val prefs = context.getSharedPreferences("wifi", Context.MODE_PRIVATE)
-        val device = prefs.getString("identity", null) ?: java.util.UUID.randomUUID().toString().also {
-            prefs.edit().putString("identity", it).apply()
+        val device = prefs.getString("identity", null) ?: java.util.UUID.randomUUID().toString().also { identity ->
+            prefs.edit { putString("identity", identity) }
         }
         WifiPair(context.assets.open("pc.crt").use { it.readBytes() }, device)
     }
@@ -34,7 +36,7 @@ internal class WifiClient(private val context: Context) : AnalysisClient {
     suspend fun pcInfo(id: String): VideoInfo = withContext(Dispatchers.IO) {
         check(isAndroidStudioDevice() && id.matches(Regex("[a-f0-9]{64}")))
         val row = JSONObject(pair.emulator().call("pc-videos/$id"))
-        VideoInfo(android.net.Uri.parse("pcvideo://local/$id"),row.getString("name"),
+        VideoInfo("pcvideo://local/$id".toUri(),row.getString("name"),
             row.getLong("duration"),row.getInt("width"),row.getInt("height"),
             row.optDouble("fps").takeIf { it.isFinite() },row.getLong("size"))
     }

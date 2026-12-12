@@ -38,7 +38,7 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 |이전 개인 영상 test2·test3|여러 개발 판단에 사용한 이력이 있다. 4인 판독 기반의 착지 이벤트 결과를 역사적 개발 기록으로 보존한다.|
 |새 개인 촬영|3명·원본 12개·91클립. 사람을 분리한 실제 학습/검증/테스트는 **26/33/32클립, 각 1명**이다. 목표 비율 70/15/15보다 동일인 누수 방지를 우선했다. 현재 개인 분석 수치는 학습자 1명의 서로 다른 원본 3개, 각 10초에서 나왔다.|
 
-[초기 자료·모델 정리 노트북](../notebooks/RunScope_현재_보유_데이터_전체_정리_v2.ipynb) · [Riglet 분할과 채점 범위](../experiments/riglet_overground_landing_v1/README.md) · [개인 영상 분할·학습 규칙](../experiments/drive_pose_phase_v1/PROTOCOL.md)
+[초기 자료·모델 정리 노트북](../notebooks/RunScope_현재_보유_데이터_전체_정리_v2.ipynb) · [Riglet 분할과 채점 범위](../experiments/riglet_overground_landing_v1/config/protocol.json) · [개인 영상 분할·학습 규칙](../experiments/drive_pose_phase_v1/PROTOCOL.md)
 
 ## 4. 영상에서 관절선과 4단계가 나오는 과정
 
@@ -80,7 +80,7 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 
 착지는 정답 길이가 **30 ms**로, Twente 원본 약 한 프레임(30.3 ms)이다. 한 프레임만 밀려도 착지 구간의 겹침이 크게 줄어든다. 반면 긴 회복 구간은 시작 경계가 밀려도 상당 부분이 겹친다. **회복 F1 0.9380과 이지 정확도 56.7%가 동시에 가능한 이유**다.
 
-앞 표는 후보가 정답과 연결된 보폭의 성능이다. 분석창 안에 완전히 들어온 힘판 보폭을 다시 맞추면 **639개 중 459개 연결(71.8%), 180개 누락**이다. 460표에만 있는 한 보폭은 다음 접지가 창 끝을 넘었다. 180건의 우선 원인은 최소 간격 93, 반대발 후보만 존재 47, 국소 피크 없음 17, 두드러짐 부족 9, 지속시간 조건 7, 마지막 피크 4, 창 가장자리 3이었다. 누락 보폭까지 포함한 전체 검출률을 0.7336으로 발표하면 분모가 달라진다. [경계와 분모 감사](../experiments/phase_boundary_audit_v2/REPORT_KO.md)
+앞 표는 후보가 정답과 연결된 보폭의 성능이다. 분석창 안에 완전히 들어온 힘판 보폭을 다시 맞추면 **639개 중 459개 연결(71.8%), 180개 누락**이다. 460표에만 있는 한 보폭은 다음 접지가 창 끝을 넘었다. 180건의 우선 원인은 최소 간격 93, 반대발 후보만 존재 47, 국소 피크 없음 17, 두드러짐 부족 9, 지속시간 조건 7, 마지막 피크 4, 창 가장자리 3이었다. 누락 보폭까지 포함한 전체 검출률을 0.7336으로 발표하면 분모가 달라진다. [경계와 분모 분석 코드](../experiments/phase_boundary_audit_v2/analyze.py)
 
 ## 7. 개인 영상에서 무엇을 검증했나
 
@@ -92,7 +92,7 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 |TCN 단독|+98.8 ms|98.8 ms|1.4%|101.8 ms|
 |동결 혼합|**+53.7 ms**|**60.6 ms**|**9.9%**|**66.6 ms**|
 
-회귀 단독은 이 사람에게 더 일찍 이지를 잡았지만, Twente 전체 이지 MAE는 혼합 32.4 ms, 회귀 36.0 ms였다. 사전에 정한 비교 기준에 따라 혼합을 유지했다. 원본을 33 fps로 다시 뽑고 포즈부터 실행해도 같은 71건의 혼합 평균은 +56.1 ms였다. 속도 입력과 화면 반올림을 바꿔도 지연이 남았다. 이 결과의 범위는 **한 러너·모델 보조 판독·연결된 사건**이다. F1을 계산하려면 독립적인 정답과 누락·오검출까지 포함한 분모가 필요하다. [이지 경로 비교](../experiments/toeoff_path_audit_v1/REPORT_KO.md) · [촬영 조건과 발 추적 진단](../experiments/phase_domain_audit_v1/REPORT_KO.md)
+회귀 단독은 이 사람에게 더 일찍 이지를 잡았지만, Twente 전체 이지 MAE는 혼합 32.4 ms, 회귀 36.0 ms였다. 사전에 정한 비교 기준에 따라 혼합을 유지했다. 원본을 33 fps로 다시 뽑고 포즈부터 실행해도 같은 71건의 혼합 평균은 +56.1 ms였다. 속도 입력과 화면 반올림을 바꿔도 지연이 남았다. 이 결과의 범위는 **한 러너·모델 보조 판독·연결된 사건**이다. F1을 계산하려면 독립적인 정답과 누락·오검출까지 포함한 분모가 필요하다. [이지 경로 비교](../experiments/toeoff_path_audit_v1/compare.py) · [촬영 조건과 발 추적 진단](../experiments/phase_domain_audit_v1/)
 
 ## 8. 보유 모델의 개발 이력과 채택 판단
 
@@ -104,7 +104,7 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 |두 시간창 회귀·개인 영상 적응|네 경계를 재학습한 두 시간창 모델은 0.6804였다. 새 촬영 학습 클립 26개에서 포즈 움직임 특징을 학습한 적응 모델은 **같은 Twente 460보폭에서 0.7066**이었다. 개인 영상의 4단계 점수로 해석할 수 없다.|
 |착지 폭 30 ms 개발 후보|힘판 라벨의 정의에 맞춰 착지 끝을 시작 +30 ms로 고정했다. 착지 시작 MAE는 25.8→23.6 ms, 접지시간 MAE는 30.3→27.6 ms였다. 개발 기본 제약으로 보존하고 제품 동결값과 구분한다.|
 
-과거 착지 전용 실험의 높은 점수, 현재 네 단계 점수, 개인 영상 자세의 품질 점수는 각각 질문과 분모가 다르다. 발표에서 **“영상 기반 네 단계 인식”의 대표 수치는 0.7336**으로 통일하고 시험 조건을 곁에 표기한다. [초기 모델 카드](../model_v1/MODEL_CARD.md) · [A·A2.1 동결 기록](runscope-a-a21-freeze.md) · [네 단계 모델 개발 이력](../experiments/four_phase_dual_window_v1/PROGRESS_KO.md)
+과거 착지 전용 실험의 높은 점수, 현재 네 단계 점수, 개인 영상 자세의 품질 점수는 각각 질문과 분모가 다르다. 발표에서 **“영상 기반 네 단계 인식”의 대표 수치는 0.7336**으로 통일하고 시험 조건을 곁에 표기한다. [초기 모델 카드](../model_v1/MODEL_CARD.md) · [착지 검증 진행 기록](runscope-landing-validation-2026-11-28.md) · [네 단계 모델 개발 이력](../experiments/four_phase_dual_window_v1/PROGRESS_KO.md)
 
 ## 9. 사용자가 실제로 보는 화면
 
@@ -118,7 +118,7 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 
 초기에는 관절별 Good/Bad와 교정 콘텐츠를 연결하는 프로토타입도 개발했다. 현재 기본 화면은 확인 가능한 측정값 위주다. 전문가 자세 정답으로 검증하지 않은 각도에 초록·빨강을 부여하거나, F1을 개인의 100점 만점 자세 점수로 바꾸지 않는다.
 
-[현재 착지 결과 화면](../work/landing_blind_study_v2/private/landing_drive_20261203/representative_frames_v1/index.html) · [이전 네 단계 화면](../work/landing_blind_study_v2/private/landing_drive_20261203/representative_frames_v1/before_policy.html)
+개인 영상이 담긴 판독 화면은 공개본에서 제외했다. [착지 화면 생성 코드](../experiments/phase_domain_audit_v1/landing_display.py)에서 관절선과 판독 후보를 표시하는 방식을 확인할 수 있다.
 
 ## 10. 남은 작업과 재현 방법
 
@@ -128,14 +128,14 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 
 |하고 싶은 일|파일 또는 명령|
 |---|---|
-|학습 없이 5개 비교 모델 결과표 보기|저장소 루트에서 `python3 experiments/four_phase_dual_window_v1/compare_baselines.py`|
+|학습 없이 5개 비교 모델 결과표 보기|`research/`에서 `python3 experiments/four_phase_dual_window_v1/compare_baselines.py`|
 |제품 모델의 구성 확인|[혼합 설정과 체크포인트 해시](../experiments/hybrid_v1/artifacts/hybrid_v1.json), [착지 보완 코드](../experiments/four_phase_dual_window_v1/contact_fusion.py)|
-|개인 영상 결과와 관절선 보기|[착지 분석 화면](../work/landing_blind_study_v2/private/landing_drive_20261203/representative_frames_v1/index.html)|
-|제품 출력 후보를 보며 교정하기|[모델 보조 판독 화면](../work/landing_blind_study_v2/private/landing_drive_20261203/product_assisted_30s_v1/index.html)|
-|후보를 숨기고 독립 판독하기|[독립 판독 화면](../work/landing_blind_study_v2/private/landing_drive_20261203/independent_blind_subset_v1/index.html)|
-|나중에 이중 카메라로 검증하기|[사전에 고정한 촬영·동기화·채점 프로토콜](../experiments/phase_domain_audit_v1/DUAL_CAMERA_PROTOCOL.md)|
+|착지 화면 생성 방식 보기|[관절선과 착지 후보 표시](../experiments/phase_domain_audit_v1/landing_display.py)|
+|판독자별 기록을 비교하는 방법 확인하기|[판독 구간과 일치도 계산](../experiments/riglet_overground_landing_v1/src/landing_reader_protocol.py)|
+|독립 판독 절차 확인하기|[Twente 블라인드 판독 준비 코드](../experiments/riglet_overground_landing_v1/src/prepare_landing_blind_twente.py)|
+|이중 카메라 검증 준비하기|촬영·동기화·채점 프로토콜 원문은 공개본에 포함되지 않는다.|
 
-개인 영상·판독 화면 링크는 권한 있는 로컬 작업공간용이다. 이 보고서는 저장된 코드와 개발 산출물을 대조한 문서이며, 작성 과정에서 새 학습이나 별도 테스트 채점을 수행하지 않았다.
+이 보고서는 저장된 코드와 개발 산출물을 대조한 문서이며, 작성 과정에서 새 학습이나 별도 테스트 채점을 수행하지 않았다.
 
 ## 11. 2026년 12월 5일 업데이트 · 착지 검출과 29보폭 영상 감사
 
@@ -164,4 +164,4 @@ RunScope는 고정된 측면 카메라로 찍은 러닝 영상을 받아 왼발�
 
 05의 늦은 TCN 신호와 10의 추적 불연속을 한 원인으로 묶지 않는다. 다음에는 개발군 전체에서 같은 참가자·시험·발의 **둘 다 적중한 보폭**을 대조군으로 두고, 힘판과 독립적으로 계산한 연속성 경고 및 TCN 지연이 실패 사례에 더 자주 나타나는지 확인한다. 12에서는 경고가 있어도 복구됐으므로 경고만 보고 Ridge로 되돌리는 규칙은 아직 채택하지 않는다. 이번 29건은 불일치 사례에서 선별한 표본으로, 전체 교환률이나 원인별 실패율 추정에는 사용하지 않는다. 모델과 평가 임계값은 동결 상태다.
 
-[29보폭 판독 화면 열기 · 로컬 작업공간 전용](../work/landing_visual_review_29/index.html) · [개발 예측과 관절선으로 판독 화면을 만드는 코드](../experiments/development_landing_signed_v1/review_clips.py)
+29보폭 판독 화면은 개인 영상 보호를 위해 제외했다. [개발 예측과 관절선으로 판독 화면을 만드는 코드](../experiments/development_landing_signed_v1/review_clips.py)
