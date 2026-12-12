@@ -33,7 +33,12 @@ ndk-build가 경로를 올바르게 읽을 수 있도록 공백이 없는 경로
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-루트에서 `prepare.py`를 실행하면 `app/src/main/assets`에 필요한 모델이 갖춰집니다. 모델 갱신 시에만 팀의 검증된 Python 분석 환경에서 ONNX 1.18.0을 준비하고 아래 명령으로 변환합니다. 변환 스크립트는 팀의 자산 해시 목록을 검사합니다. 신뢰할 수 있는 모델 파일만 사용하세요.
+빌드 전에 `pose.task`의 SHA-256을 [기준값](pose_landmarker_full.sha256)과 비교하고, `stride.onnx`와 `stride.json`이 존재하며 비어 있지 않은지 확인합니다. 검사에 실패하면 빌드가 중단됩니다.
+
+- `pose.task`가 없으면 저장소 최상위에서 `python3 prepare.py`를 실행하세요. Windows에서는 `py -3.13 prepare.py`를 사용합니다. 해시가 일치하지 않으면 오류에 표시된 파일을 다른 곳에 보관한 뒤 다시 실행하세요.
+- `stride.onnx` 또는 `stride.json`이 없거나 비어 있으면 저장소에서 해당 파일을 복원하세요. 두 파일은 `prepare.py`의 다운로드 대상에 포함되지 않습니다.
+
+모델 갱신 시에만 팀의 검증된 Python 분석 환경에서 ONNX 1.18.0을 준비하고 아래 명령으로 변환합니다. 변환 스크립트는 팀의 자산 해시 목록을 검사합니다. 신뢰할 수 있는 모델 파일만 사용하세요.
 
 ```sh
 python tools/export_models.py /path/to/RunScope-Python

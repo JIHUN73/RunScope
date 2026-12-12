@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 POSE = Path("experiments/pose_foot_keypoints_v1/models/pose_landmarker_full.task")
-EXPECTED = "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+EXPECTED = (ROOT / "ondevice/pose_landmarker_full.sha256").read_text(encoding="ascii").strip()
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
              "pose_landmarker_full/float16/latest/pose_landmarker_full.task")
 BASES = ("pc/runtime/RunScope-Python", "team8/RunScope-Python", "research")

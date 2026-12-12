@@ -1,0 +1,8 @@
+# Keep checkout bytes stable across Git clients for SHA256SUMS and model checks.
+* text=auto eol=lf
+*.bat -text
+hybrid_v1.json -text
+*.pt binary
+*.joblib binary
+*.onnx binary
+*.task binary

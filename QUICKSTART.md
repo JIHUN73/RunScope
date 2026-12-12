@@ -1,6 +1,6 @@
 # RunScope 시작 안내
 
-저장소를 복제하거나 압축을 풀고 `prepare.py`가 보이는 최상위 폴더에서 시작합니다. 공백이 없는 경로를 권장합니다. Android Studio, JDK 17, Android SDK Platform 36를 준비하고 명령줄 빌드 시 SDK 경로를 `ANDROID_HOME`에 지정하세요.
+저장소를 복제하거나 압축을 풀고 `prepare.py`가 보이는 최상위 폴더에서 시작합니다. 공백이 없는 경로를 권장합니다. Android Studio, JDK 17, Android SDK Platform 36을 준비하고 명령줄 빌드 시 SDK 경로를 `ANDROID_HOME`에 지정하세요.
 
 ## 1. 모델 준비
 
@@ -10,6 +10,8 @@ python3 prepare.py --check
 ```
 
 Windows에서는 `python3` 대신 `py -3.13`을 씁니다. 처음 실행할 때 Google에서 모델을 받아 해시를 확인합니다. 기존 파일을 사용하려면 [모델 안내](models/README.md)를 참고하세요. 공용 MediaPipe 모델을 네 곳에 복사하고 세 폴더의 Ridge·TCN·혼합 설정 파일을 해시로 확인합니다. 기존 파일의 값이 다르면 덮어쓰지 않고 멈춥니다. 원본과 작업본을 비교한 뒤 재시도하세요.
+
+Windows에서 이전 복제본의 `hybrid_v1.json` 검증이 실패하면 변경 사항을 보존하고 새 폴더에 다시 복제하세요. 저장소의 `.gitattributes`가 줄바꿈 자동 변환을 방지하므로 전역 Git 설정은 바꿀 필요가 없습니다.
 
 ## 2. 분석 방식 선택
 

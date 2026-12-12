@@ -1,3 +1,4 @@
+import java.security.MessageDigest
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -5,6 +6,31 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+val verifyAnalysisModels by tasks.registering {
+    val assets = layout.projectDirectory.dir("src/main/assets")
+    val checksum = rootProject.layout.projectDirectory.file("pose_landmarker_full.sha256")
+    doLast {
+        val pose = assets.file("pose.task").asFile
+        val prepare = "저장소 최상위에서 python3 prepare.py (Windows는 py -3.13 prepare.py)를 실행하세요."
+        if (!pose.isFile) {
+            throw GradleException("온디바이스 분석 모델 pose.task가 없습니다. $prepare")
+        }
+        val hash = MessageDigest.getInstance("SHA-256").digest(pose.readBytes())
+            .joinToString("") { "%02x".format(it) }
+        if (hash != checksum.asFile.readText().trim()) {
+            throw GradleException("pose.task 검증에 실패했습니다. 기존 파일을 다른 곳에 옮긴 뒤 $prepare")
+        }
+        for (name in listOf("stride.onnx", "stride.json")) {
+            val file = assets.file(name).asFile
+            if (!file.isFile || file.length() == 0L) {
+                throw GradleException("필수 분석 파일이 없거나 비어 있습니다 ($name). 저장소에서 ondevice/app/src/main/assets/$name 파일을 복원하세요.")
+            }
+        }
+    }
+}
+
+tasks.named("preBuild") { dependsOn(verifyAnalysisModels) }
 
 android {
     ndkVersion = "29.0.14206865"
