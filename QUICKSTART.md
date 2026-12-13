@@ -2,6 +2,8 @@
 
 저장소를 복제하거나 압축을 풀고 `prepare.py`가 보이는 최상위 폴더에서 시작합니다. 공백이 없는 경로를 권장합니다. Android Studio, JDK 17, Android SDK Platform 36을 준비하고 명령줄 빌드 시 SDK 경로를 `ANDROID_HOME`에 지정하세요.
 
+PC 연동판은 [테스트용 APK](https://github.com/JIHUN73/RunScope/raw/eac27247a6625d1d9fb6279a6329db561b80811b/downloads/RunScope-0.13.0-PC-debug.apk)를 내려받아 [설치 안내](docs/review/install.md)에 따라 설치할 수 있습니다. 예시 리포트만 살펴볼 때는 모델과 PC 실행기가 필요하지 않습니다. [화면별 안내](docs/review/README.md)에서 동작을 미리 확인할 수 있습니다.
+
 ## 1. 모델 준비
 
 ```sh
