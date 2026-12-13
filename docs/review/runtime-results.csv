@@ -1,0 +1,9 @@
+﻿case,duration_s,trial,worker_elapsed_s,status,reason,detected_strides,eligible_strides,best_score,mean_score
+A,14.97,1,18.313,pass,,39,30,83.3,60.6
+A,14.97,2,16.984,pass,,39,30,83.3,60.6
+A,14.97,3,12.105,pass,,39,30,83.3,60.6
+B,15.00,1,22.598,pass,,38,38,100.0,84.4
+B,15.00,2,16.854,pass,,38,38,100.0,84.4
+B,15.00,3,12.675,pass,,38,38,100.0,84.4
+C,2.00,1,3.621,hold,VIDEO_TOO_SHORT,,,,
+D,14.97,1,18.608,hold,LOW_VISIBILITY,,,,

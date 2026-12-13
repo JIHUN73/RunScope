@@ -1,0 +1,102 @@
+{
+  "format": "runscope-summary-v1",
+  "app_version": "0.13.0",
+  "source": "live",
+  "quality_status": "pass",
+  "strides_detected": 39,
+  "strides_eligible": 30,
+  "average_score": 60.6,
+  "representative_stride": {
+    "score": 83.3,
+    "checks_passed": 10,
+    "checks_total": 12,
+    "phases": {
+      "landing": {
+        "score": 100,
+        "checks": [
+          {
+            "title": "정강이가 수직에 가까움",
+            "state": "pass"
+          },
+          {
+            "title": "착지 순간 무릎이 골반 앞에 위치",
+            "state": "pass"
+          },
+          {
+            "title": "직전 프레임보다 뒤꿈치가 낮아짐",
+            "state": "pass"
+          }
+        ]
+      },
+      "braking": {
+        "score": 67,
+        "checks": [
+          {
+            "title": "제동 중 무릎 굽힘",
+            "state": "review"
+          },
+          {
+            "title": "착지보다 골반이 낮아짐",
+            "state": "pass"
+          },
+          {
+            "title": "착지보다 무릎이 발목 앞으로 이동",
+            "state": "pass"
+          }
+        ]
+      },
+      "propulsion": {
+        "score": 67,
+        "checks": [
+          {
+            "title": "발목이 골반 뒤에 위치",
+            "state": "pass"
+          },
+          {
+            "title": "제동 장면보다 무릎이 펴짐",
+            "state": "review"
+          },
+          {
+            "title": "뒤꿈치가 발끝보다 높이 위치",
+            "state": "pass"
+          }
+        ]
+      },
+      "recovery": {
+        "score": 100,
+        "checks": [
+          {
+            "title": "회복 시작보다 발목이 앞으로 이동",
+            "state": "pass"
+          },
+          {
+            "title": "회복 시작보다 무릎이 앞으로 이동",
+            "state": "pass"
+          },
+          {
+            "title": "회복 시작보다 뒤꿈치가 올라감",
+            "state": "pass"
+          }
+        ]
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "phase": "braking",
+      "title": "착지 후 무릎 굽힘",
+      "checks": [
+        "제동 중 무릎 굽힘"
+      ],
+      "description": "착지 후 무릎이 얼마나 굽혀지는지 보세요."
+    },
+    {
+      "phase": "propulsion",
+      "title": "지면을 밀 때 무릎 펴기",
+      "checks": [
+        "제동 장면보다 무릎이 펴짐"
+      ],
+      "description": "제동 때보다 추진 중간에 무릎이 더 펴지는지 보세요."
+    }
+  ]
+}
