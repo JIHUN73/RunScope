@@ -1,13 +1,15 @@
-# 기존 하이브리드 v2
+# 연구용 하이브리드 v2
+
+[PC 연동판](../../../QUICKSTART.md)은 혼합 v1을 사용합니다. 이 문서는 원본 33 Hz 기준 후속 실험을 설명합니다.
 
 한 보폭마다 시간 규칙의 착지 이벤트 시각과 동결된 Ridge·TCN 하이브리드의 64시점 단계 배열을 함께 반환한다. 시간 규칙은 보폭 후보를 0초로 둔 명목 격자에서 처음 0초 이상이 되는 칸을 선택하고 실제 영상 시간축의 같은 칸을 읽는다. 단계 배열의 첫 착지 칸은 별도의 이벤트 시각과 다를 수 있다. 제동·추진·회복은 원래 하이브리드에서 그대로 읽는다.
 
 ## 원본 시간축에서 실행
 
-저장소 루트에서 실행한다. 입력은 한 시행의 원본 프레임률 MediaPipe CSV로, 기존 개발 포즈와 같은 관절 좌표·가시도, fps, source_time_s 열이 필요하다. speed-kmh에는 실제 촬영 속도를 넣는다. assets는 두 동결 모델이 있는 로컬 연구 저장소 루트다. 출력 시각 단위는 입력 영상 시간축의 초다.
+통합 저장소의 `research/` 폴더에서 실행한다. 입력은 한 시행의 원본 프레임률 MediaPipe CSV로, 기존 개발 포즈와 같은 관절 좌표·가시도, fps, source_time_s 열이 필요하다. speed-kmh에는 실제 촬영 속도를 넣는다. assets는 두 동결 모델이 있는 로컬 연구 저장소 루트다. 출력 시각 단위는 입력 영상 시간축의 초다.
 
 ```sh
-python experiments/hybrid_v2/predict.py pose.csv --speed-kmh 9 --assets /path/to/local/runscope --output strides.json
+python experiments/hybrid_v2/predict.py pose.csv --speed-kmh 9 --assets . --output strides.json
 ```
 
 Android 앱의 30 Hz 경로는 별도 구현이다. 아래 수치는 원본 33 Hz 기준이다.
@@ -26,7 +28,7 @@ Android 앱의 30 Hz 경로는 별도 구현이다. 아래 수치는 원본 33 H
 ## 개발 진단 재현
 
 ```sh
-python experiments/hybrid_v2/diagnose.py --root /path/to/local/runscope --output development.csv
+python experiments/hybrid_v2/diagnose.py --root . --output development.csv
 ```
 
 개발군의 저장된 포즈 시계, 보폭 시퀀스, 회차별 하이브리드 설정과 OOF 확률을 사용한다. 각 실험은 v2에서 한 요소만 바꾼다.

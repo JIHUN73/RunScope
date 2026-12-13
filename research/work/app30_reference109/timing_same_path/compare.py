@@ -6,16 +6,21 @@ import pandas as pd
 from sklearn.metrics import f1_score
 import matplotlib
 matplotlib.use('Agg')
-from matplotlib import pyplot as plt,font_manager
+from matplotlib import pyplot as plt
 from PIL import Image
-out=Path(__file__).resolve().parent
-d=out.parent
-root=d.parents[1]
-sys.path.insert(0,str(root.parents[1]/'runscope-mobile-analysis/mobile'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reference_paths import ARCHIVE, PC, RESULTS, TRIALS, configure_font, require_files
+out = RESULTS / Path(__file__).parent.name
+d = RESULTS
+inputs = [ARCHIVE / 'development_matched_strides.csv', d / 'stride_details.csv', d / 'paired_frames.csv.gz']
+inputs.extend(d / f"Subj{s}_{r}.json" for s, r in TRIALS)
+require_files(inputs, "기본 재채점 자료와 개발군 기준 자료를 먼저 준비하세요.")
+out.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(PC / 'mobile'))
 from frozen import base
 from checklist import representatives
 
-train=pd.read_csv(root/'experiments/boundary_regression_v1/artifacts/development_matched_strides.csv')
+train=pd.read_csv(ARCHIVE/'development_matched_strides.csv')
 assert set(train.subject)=={'Subj05','Subj06','Subj07','Subj08','Subj09','Subj10','Subj12'}
 events=pd.read_csv(d/'stride_details.csv')
 frames=pd.read_csv(d/'paired_frames.csv.gz')
@@ -67,7 +72,7 @@ z.to_csv(out/'scores.csv',index=False)
 total=z.query('subject=="합산"')
 print(total[['model','tolerance_clock','frames','tp','fp','fn','landing_f1','mixed']].round(4).to_string(index=False))
 print(z.query('subject!="합산" and tolerance_clock==33')[['subject','model','frames','tp','landing_f1','mixed']].round(4).to_string(index=False))
-plt.rcParams['font.family']=font_manager.FontProperties(fname='/System/Library/Fonts/AppleSDGothicNeo.ttc').get_name()
+configure_font(plt)
 fig,axs=plt.subplots(1,2,figsize=(10.8,4.3),layout='constrained')
 for ax,col,title in zip(axs,['landing_f1','mixed'],['착지 이벤트 F1','4단계 혼합 평균']):
     for i,(m,c) in enumerate([('시간 규칙','#476c8d'),('하이브리드','#097970')]):

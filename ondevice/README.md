@@ -1,6 +1,6 @@
 # RunScope Local 0.12.0
 
-> 통합본에서는 최상위 폴더의 `prepare.py`를 먼저 실행하세요. 실행 순서는 [시작 안내](../QUICKSTART.md)를 참고하세요. 예시 장면은 단계별 도식으로 교체했습니다.
+> 휴대폰 단독 분석을 시험한 별도 프로젝트입니다. [RunScope 0.13.0 설치와 시연](../QUICKSTART.md)은 PC 연동판 기준입니다. 이 실험을 재현하려면 저장소 루트에서 `prepare.py`를 먼저 실행하세요.
 
 Android 기기에서 러닝 영상을 분석하는 독립 프로젝트입니다. 패키지 ID는 `app.runscope.mobile.ondevice`입니다. 기존 RunScope 앱과 함께 설치할 수 있고 기록은 분리됩니다. 이 버전은 ARM64 또는 x86_64 Android 8.0 이상을 대상으로 하는 내부 검증용 빌드입니다.
 

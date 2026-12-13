@@ -1,15 +1,20 @@
 """Read archived predictions only. Fixed 04 reference stride IDs and original-frame tolerance."""
 from pathlib import Path
+import sys
 import json
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.font_manager import FontProperties
 
-out=Path(__file__).resolve().parent
-src=out.parent
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reference_paths import RESULTS, configure_font, require_files
+out = RESULTS / Path(__file__).parent.name
+src = RESULTS
+require_files([src / "stride_details.csv", src / "Subj04_81.json", src / "Subj04_99.json"],
+              "먼저 infer.py와 score.py를 실행하세요.")
+out.mkdir(parents=True, exist_ok=True)
 df=pd.read_csv(src/'stride_details.csv').query("subject=='Subj04'").copy().sort_values(['run','side','candidate_frame'])
 assert len(df)==59 and df.groupby('run').app_id.nunique().sum()==59
 band=1000/33+1e-8
@@ -45,7 +50,7 @@ print('total',df[flags].sum())
 for a,b in zip(['old_c','app_c','mix','old'],['old','mix','screen','mix']):
     print(a,b,df.groupby(['run','side']).apply(lambda z:(int((z[a]&~z[b]).sum()),int((~z[a]&z[b]).sum())),include_groups=False).to_dict())
 print(df[df.result.isin(['old_only','app_only'])][['run','side','candidate_frame','result','path']+order].round(1).to_string(index=False))
-plt.rcParams['font.family']=FontProperties(fname='/System/Library/Fonts/AppleSDGothicNeo.ttc').get_name();plt.rcParams['axes.unicode_minus']=False
+configure_font(plt);plt.rcParams['axes.unicode_minus']=False
 fig,axs=plt.subplots(1,2,figsize=(12,4.7),layout='constrained')
 x=np.arange(len(ct));grp=[f'run{r}\n'+('왼발' if s=='left' else '오른발') for r,s in ct.index]
 for ax,cols,names,colors in [(axs[0],['old_only','app_only'],['기존만 적중','앱만 적중'],['#356185','#d9813e']),

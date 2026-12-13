@@ -6,7 +6,7 @@ import numpy as np
 d=Path(__file__).resolve().parent
 root=d.parents[1]
 os.environ['RUNSCOPE_ASSET_ROOT']=str(root)
-sys.path.insert(0,str(root.parents[1]/'runscope-mobile-analysis/mobile'))
+sys.path.insert(0, str(root.parent/'pc/runtime/RunScope-Python/mobile'))
 import analyze as app
 SUBJECTS=('05','06','07','08','09','10','12')
 def run(s,r,hz):

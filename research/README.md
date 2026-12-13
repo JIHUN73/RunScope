@@ -4,7 +4,7 @@
 
 측면 트레드밀 러닝 영상에서 한 보폭을 Landing, Braking, Propulsion, Recovery의 네 단계로 구분하는 연구용 프로젝트입니다.
 
-**발표용 Android 앱** · 팀원 Mac에서 설치하고 영상 점수를 확인하는 순서는 발표 앱 실행 안내 (`research/mobile/`)를 참조하세요.
+**현재 시연판** · [RunScope 0.13.0 설치 및 PC 연결](../QUICKSTART.md) · [초기 모바일 실험 기록](../research/mobile/README.md)
 
 [기존 하이브리드 v2 실행 방법과 성능](experiments/hybrid_v2/README.md) · 원본 시간축에서 착지 이벤트에 시간 규칙을 적용합니다.
 

@@ -4,7 +4,17 @@ RunScope는 영상에서 관절점을 찾고 같은 발의 접지 후보 사이�
 
 [최종 성능 검증표](docs/review/validation.md)에서 8개 모델의 참조 비교와 실제 영상 처리 시간을 구분해 확인할 수 있습니다. [모델별 점수 CSV](docs/review/model-results.csv) · [실행별 측정 CSV](docs/review/runtime-results.csv)
 
-## 서로 다른 평가 기준
+## 목표 달성 여부
+
+- **앱에 적용한 경로** · [PC 분석 코드](pc/runtime/RunScope-Python/mobile/analyze.py)에서 30 Hz 영상에 [혼합 v1 가중치](pc/runtime/RunScope-Python/experiments/hybrid_v1/artifacts/hybrid_v1.json)를 사용합니다. 과거 Twente 109보폭 비교에서 착지 이벤트 F1은 0.5253, 주 평가 혼합 F1은 0.7440이었습니다.
+- **Twente 영상 실험** · 4단계 프레임 Macro F1 목표 0.85에 도달하지 못했습니다. [개발군 혼합 v1](research/experiments/hybrid_v1/reports/RESULT_KO.md)과 [고정 시험군 초기 기준선](research/model_v1/twente_subject_split_v3/FINAL_PROTOCOL_AND_RESULT_KO.md)은 서로 다른 평가입니다. 고정 시험군 보고서는 0.85 이상, [전체 개발보고서](research/docs/RunScope_전체_개발보고서.md)는 0.85 초과로 기준을 적었습니다. 두 기준 모두 미달입니다.
+- **초기 관절각 실험** · [Reznick 실험](research/outputs/RunScope_model_v1_report.md)은 미리 계산한 관절각으로 353보폭, 28,623프레임을 분류해 Macro F1 0.9585를 얻었습니다. 이 초기 실험에서 관절각 분류 목표를 충족했습니다.
+
+프레임 Macro F1은 착지·제동·추진·회복 네 단계의 프레임 F1을 평균합니다. 착지 시점을 평가할 때는 첫 번째 항을 착지 이벤트 F1으로 바꾸어 혼합 F1을 계산합니다. 따라서 혼합 F1로 프레임 Macro F1의 목표 달성 여부를 판정할 수 없습니다.
+
+[공개 자료 검산과 원자료 재채점](research/work/app30_reference109/README.md)
+
+## Twente 영상 실험
 
 | 실험 | 측정 방식 | 결과 |
 | --- | --- | ---: |
@@ -33,5 +43,5 @@ RunScope는 영상에서 관절점을 찾고 같은 발의 접지 후보 사이�
 
 - 연구 개요와 전체 비교는 `research/docs/RunScope_전체_개발보고서.md`에 있습니다.
 - 진행 기록과 평가 기준은 `research/docs/team-wiki/`에 있습니다.
-- 모델 설정과 실험별 코드는 `research/experiments/`에 있습니다. 연구용 v2 실행 예시는 `hybrid_v2/README.md`를 참고하세요.
+- 모델 설정과 실험별 코드는 `research/experiments/`에 있습니다. 연구용 v2 실행 예시는 [실험 안내](research/experiments/hybrid_v2/README.md)를 참고하세요.
 - 수동 착지 판독 도구는 `research/work/landing_blind_study_v2/`에 있습니다. 영상, 프레임 묶음 및 개인별 정답 파일은 별도로 준비해야 합니다.

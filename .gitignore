@@ -23,6 +23,7 @@ venv/
 *.mp4
 *.MP4
 !**/src/androidTest/assets/synthetic.mp4
+!/docs/review/runscope-demo.mp4
 **/private/
 **/data/raw/
 **/data/local/

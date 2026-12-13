@@ -1,17 +1,21 @@
 """Use only archived Twente test outputs; all systems use the same ±1 native-frame tolerance."""
 from pathlib import Path
+import sys
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
-from matplotlib import pyplot as plt,font_manager
+from matplotlib import pyplot as plt
 from PIL import Image
 
-out=Path(__file__).resolve().parent
-work=out.parents[1]
-repo=work.parent
-archive=repo/'experiments/twente_reference_109_baselines'
-baseline=pd.read_csv(work/'reference_04_11_rhythm/baselines_one_frame.csv')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reference_paths import ARCHIVE, RESULTS, configure_font, require_files
+out = RESULTS / Path(__file__).parent.name
+archive = ARCHIVE
+require_files([archive / f for f in ("baselines_one_frame.csv", "participant_scores.csv",
+               "landing_events.csv", "pooled_109_landing_bands.csv")] +
+              [out / "scores.csv", RESULTS / "stride_details.csv"], "추가 비교 자료가 필요합니다.")
+baseline=pd.read_csv(archive/'baselines_one_frame.csv')
 app=pd.read_csv(out/'scores.csv').query("model=='착지만 시간 규칙'")
 native_events=pd.read_csv(archive/'landing_events.csv')
 app_events=pd.read_csv(out.parent/'stride_details.csv')
@@ -39,7 +43,7 @@ for sub in ['Subj04','Subj11','합산']:
     controls.append([sub,tim.landing,(tim.landing+phase.braking+phase.propulsion+phase.recovery)/4])
 print('original-path control',controls)
 pd.DataFrame(controls,columns=['subject','landing','mixed']).to_csv(out/'original_path_combination_control.csv',index=False)
-plt.rcParams['font.family']=font_manager.FontProperties(fname='/System/Library/Fonts/AppleSDGothicNeo.ttc').get_name()
+configure_font(plt)
 order=['시간 규칙','Ridge','Extra Trees','앱 결합 방식','Random Forest','TCN']
 fig,axs=plt.subplots(2,3,figsize=(14,7.8),sharex=True,sharey=True,layout='constrained')
 for i,key in enumerate(['landing','mixed']):

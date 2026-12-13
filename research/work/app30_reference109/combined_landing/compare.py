@@ -6,16 +6,22 @@ import pandas as pd
 from sklearn.metrics import f1_score
 import matplotlib
 matplotlib.use('Agg')
-from matplotlib import pyplot as plt,font_manager
+from matplotlib import pyplot as plt
 from PIL import Image
-out=Path(__file__).resolve().parent
-d=out.parent
-root=d.parents[1]
-sys.path.insert(0,str(root.parents[1]/'runscope-mobile-analysis/mobile'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reference_paths import ARCHIVE, PC, RESULTS, TRIALS, configure_font, require_files
+out = RESULTS / Path(__file__).parent.name
+d = RESULTS
+inputs = [ARCHIVE / 'development_matched_strides.csv', d / 'stride_details.csv', d / 'paired_frames.csv.gz']
+inputs.extend(d / f"Subj{s}_{r}.json" for s, r in TRIALS)
+inputs.append(d / 'timing_same_path/scores.csv')
+require_files(inputs, "기본 재채점 자료와 개발군 기준 자료를 먼저 준비하세요.")
+out.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(PC / 'mobile'))
 from frozen import base
 from checklist import representatives
 
-train=pd.read_csv(root/'experiments/boundary_regression_v1/artifacts/development_matched_strides.csv')
+train=pd.read_csv(ARCHIVE/'development_matched_strides.csv')
 assert set(train.subject)=={'Subj05','Subj06','Subj07','Subj08','Subj09','Subj10','Subj12'}
 ev=pd.read_csv(d/'stride_details.csv')
 fr=pd.read_csv(d/'paired_frames.csv.gz')
@@ -61,7 +67,7 @@ table=pd.DataFrame(rows,columns=['subject','model','strides','tp','fp','fn','lan
 print(table.round(4).to_string(index=False))
 table.to_csv(out/'scores.csv',index=False)
 ev[['subject','run','side','candidate_frame','app_id','landing_ms','frames_before_braking']].to_csv(out/'stride_check.csv',index=False)
-plt.rcParams['font.family']=font_manager.FontProperties(fname='/System/Library/Fonts/AppleSDGothicNeo.ttc').get_name()
+configure_font(plt)
 fig,axes=plt.subplots(1,2,figsize=(13,5),layout='constrained')
 x=np.arange(3)
 for ax,col,title in zip(axes,['landing','mixed'],['착지 이벤트 F1 (±30.3 ms)','4단계 혼합 평균']):

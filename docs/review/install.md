@@ -20,16 +20,16 @@ Android 8.0 이상에서 동작하는 PC 연동 테스트 빌드입니다. USB�
 
 ## 실제 영상 분석
 
-[PC 실행기 준비 방법](https://github.com/JIHUN73/RunScope/blob/333764ba28d61f2ce8ad8ac35f3d720d366429d2/QUICKSTART.md)에 따라 PC에 모델을 준비하고 Python 3.13 환경에서 실행기를 시작합니다. Windows 또는 Apple Silicon Mac을 사용합니다.
+[PC 실행기 준비 방법](../../QUICKSTART.md)에 따라 PC에 모델을 준비하고 Python 3.13 환경에서 실행기를 시작합니다. Windows 또는 Apple Silicon Mac을 사용합니다.
 
 - **Wi-Fi** · 휴대폰과 PC를 같은 사설망에 연결하고 PC의 Wi-Fi 실행기에 표시된 12자 코드를 앱에 입력합니다.
 - **USB** · 신뢰하는 PC에서만 USB 디버깅을 허용하고 USB 실행기를 켭니다. 사용을 마치면 디버깅 권한을 해제합니다.
 
-전신과 양발이 보이는 10~15초 길이의 트레드밀 측면 영상을 선택하고 속도를 입력합니다. 선택한 파일 전체와 속도가 연결된 PC에 전달되므로 음성·위치 정보가 남아 있지 않은 동의받은 영상을 사용하세요. 처리한 기록과 장면 사진은 휴대폰에 저장될 수 있습니다. [데이터 처리 안내](https://github.com/JIHUN73/RunScope/blob/333764ba28d61f2ce8ad8ac35f3d720d366429d2/PRIVACY.md)에서 삭제 절차를 확인할 수 있습니다.
+전신과 양발이 보이는 10~15초 길이의 트레드밀 측면 영상을 선택하고 속도를 입력합니다. 선택한 파일 전체와 속도가 연결된 PC에 전달되므로 음성·위치 정보가 남아 있지 않은 동의받은 영상을 사용하세요. 처리한 기록과 장면 사진은 휴대폰에 저장될 수 있습니다. [데이터 처리 안내](../../PRIVACY.md)에서 삭제 절차를 확인할 수 있습니다.
 
 ## 소스에서 직접 빌드
 
-[기준 소스](https://github.com/JIHUN73/RunScope/blob/333764ba28d61f2ce8ad8ac35f3d720d366429d2/android/README.md)의 `android` 폴더에서 JDK 17 및 SDK 36으로 실행하세요.
+[앱 소스 안내](../../android/README.md)를 참고해 `android` 폴더에서 JDK 17 및 SDK 36으로 실행하세요.
 
 ```sh
 sh gradlew -PrunscopeUsb=true :app:assembleDebug

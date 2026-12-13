@@ -1,33 +1,21 @@
-# RunScope 시작 안내
+# RunScope 0.13.0 시작 안내
 
-저장소를 복제하거나 압축을 풀고 `prepare.py`가 보이는 최상위 폴더에서 시작합니다. 공백이 없는 경로를 권장합니다. Android Studio, JDK 17, Android SDK Platform 36을 준비하고 명령줄 빌드 시 SDK 경로를 `ANDROID_HOME`에 지정하세요.
+## 1. 설치하고 리포트 열기
 
-PC 연동판은 [테스트용 APK](https://github.com/JIHUN73/RunScope/raw/eac27247a6625d1d9fb6279a6329db561b80811b/downloads/RunScope-0.13.0-PC-debug.apk)를 내려받아 [설치 안내](docs/review/install.md)에 따라 설치할 수 있습니다. 예시 리포트만 살펴볼 때는 모델과 PC 실행기가 필요하지 않습니다. [화면별 안내](docs/review/README.md)에서 동작을 미리 확인할 수 있습니다.
+1. Android 8.0 이상에서 [테스트용 APK](https://github.com/JIHUN73/RunScope/raw/eac27247a6625d1d9fb6279a6329db561b80811b/downloads/RunScope-0.13.0-PC-debug.apk)를 설치합니다. 저장소 ZIP에서는 `downloads/RunScope-0.13.0-PC-debug.apk`를 사용합니다. 기존 설치본과 서명이 다르면 [설치 안내](docs/review/install.md)를 먼저 확인하세요.
+2. **시작하기 → 홈 → 예시 리포트 보기**를 선택합니다. PC 연결과 개발 도구 없이 사용할 수 있습니다.
+3. **보폭 비교 및 탐색 → 최고·최저**에서 차이를 보고, 대표 보폭의 **제동**을 눌러 관절선과 판정 근거를 확인합니다. [화면 안내](docs/review/README.md)에서 같은 순서를 볼 수 있습니다.
 
-## 1. 모델 준비
+## 2. 직접 촬영한 영상 분석 준비
 
-```sh
-python3 prepare.py
-python3 prepare.py --check
-```
+휴대폰에 위 APK를 설치했다면 PC에는 Android Studio나 JDK가 필요 없습니다. Windows 10·11 x64 또는 macOS 14 이상 Apple Silicon에 Python 3.13 64비트를 준비합니다. 저장소 ZIP 전체를 쓰기 가능한 짧은 경로에 풀고 `prepare.py`가 보이는 최상위 폴더에서 실행합니다.
 
-Windows에서는 `python3` 대신 `py -3.13`을 씁니다. 처음 실행할 때 Google에서 모델을 받아 해시를 확인합니다. 기존 파일을 사용하려면 [모델 안내](models/README.md)를 참고하세요. 공용 MediaPipe 모델을 네 곳에 복사하고 세 폴더의 Ridge·TCN·혼합 설정 파일을 해시로 확인합니다. 기존 파일의 값이 다르면 덮어쓰지 않고 멈춥니다. 원본과 작업본을 비교한 뒤 재시도하세요.
-
-Windows에서 이전 복제본의 `hybrid_v1.json` 검증이 실패하면 변경 사항을 보존하고 새 폴더에 다시 복제하세요. 저장소의 `.gitattributes`가 줄바꿈 자동 변환을 방지하므로 전역 Git 설정은 바꿀 필요가 없습니다.
-
-## 2. 분석 방식 선택
-
-| 구분 | PC 연동 | 독립 실행 |
+| 운영체제 | 최초 모델 설치 | 설치 확인 |
 | --- | --- | --- |
-| 폴더 | `android/` | `ondevice/` |
-| 기기 | Android 8.0 이상 | Android 8.0 이상 ARM64 또는 x86_64 |
-| 추가 준비 | PC에 Python 3.13 64비트 | Android NDK 29.0.14206865 |
-| macOS·Linux 빌드 | `sh gradlew -PrunscopeUsb=true :app:assembleDebug` | `sh gradlew :app:assembleDebug` |
-| Windows 빌드 | `.\gradlew.bat -PrunscopeUsb=true :app:assembleDebug` | `.\gradlew.bat :app:assembleDebug` |
+| Windows | `py -3.13 prepare.py` | `py -3.13 prepare.py --check` |
+| macOS | `python3.13 prepare.py` | `python3.13 prepare.py --check` |
 
-원하는 앱 폴더에서 빌드합니다. 첫 빌드에는 의존성 다운로드가 필요할 수 있습니다. Android Studio에서 설치하거나 해당 폴더에서 `adb install -r app/build/outputs/apk/debug/app-debug.apk`를 실행합니다. 기존 설치본과 서명이 다르면 기록을 확인한 뒤 조치하세요.
-
-**PC 연동**에서 빌드 옵션 이름의 Usb는 Wi-Fi까지 포함합니다. 이 옵션을 생략하면 기본 데모 앱을 빌드합니다. 독립 실행은 4단계로 바로 이동하세요.
+최초 실행 시 Google에서 공용 자세 추정 모델을 받아 해시를 확인하고 네 위치에 배치합니다. 세 분석 경로의 Ridge·TCN·혼합 설정도 확인합니다. 모델을 이미 받았거나 해시가 다르면 [모델 안내](models/README.md)를 확인하세요. 기존 파일은 자동으로 덮어쓰지 않습니다.
 
 ## 3. PC 연결
 
@@ -41,9 +29,20 @@ Windows 10·11 x64에서는 Git for Windows의 OpenSSL을 준비합니다. macOS
 ## 4. 리포트 확인
 
 1. 전신과 발이 선명하게 보이는 10~15초 트레드밀 측면 영상을 준비합니다. 최소 3초, 20fps 이상, 최대 50MiB를 기준으로 합니다.
-2. 갤러리에서 영상을 선택하고 촬영 당시 속도를 입력합니다. PC 연동은 MP4 또는 MOV, 독립 실행은 기기에서 디코딩 가능한 SDR 영상을 권장합니다.
+2. 갤러리에서 영상을 선택하고 촬영 당시 속도를 입력합니다. MP4 또는 MOV를 권장합니다.
 3. 네 장면의 관절선과 체크 근거를 확인합니다. 발이 잘리거나 관절이 가려졌다면 촬영 위치부터 조정합니다. 추천 영상은 외부에서 열립니다.
 
-## 연동 코드 참고
+연결 세션을 열지 않고 환경만 확인하려면 `pc/`에서 실행 명령 끝에 `--check`를 추가합니다. 예를 들어 Windows 명령 프롬프트에서는 `"RunScope Wi-Fi.bat" --check`, Mac에서는 `bash "RunScope Wi-Fi.command" --check`입니다. [영상과 데이터 처리](PRIVACY.md)도 확인하세요.
 
-`team8/`은 에뮬레이터 중심의 별도 시연판입니다. 해당 폴더의 README와 `RunScope-Server/docs/`에 설치, 인증, 데이터 계약, 테스트 과정이 있습니다. 현재 앱의 PC 실행기는 `pc/`를 사용하세요.
+## 소스에서 직접 빌드할 때
+
+JDK 17, Android SDK Platform 36을 준비하고 `ANDROID_HOME`을 설정합니다. `android/` 폴더에서 실행합니다.
+
+| 운영체제 | PC 연동판 빌드 |
+| --- | --- |
+| Windows | `.\gradlew.bat -PrunscopeUsb=true :app:assembleDebug` |
+| macOS·Linux | `sh gradlew -PrunscopeUsb=true :app:assembleDebug` |
+
+`-PrunscopeUsb=true`는 USB와 Wi-Fi를 모두 활성화합니다. 생략하면 모의 분석용 앱이 생성됩니다. 결과 파일은 `app/build/outputs/apk/debug/app-debug.apk`입니다. 직접 빌드한 APK는 사용한 서명 키에 따라 설치용 APK와 서명이 다를 수 있습니다.
+
+[앱 소스와 테스트](android/README.md) · [공개 자료 검산과 연구 재채점](research/work/app30_reference109/README.md) · [다른 개발 버전](CONTENTS.md)

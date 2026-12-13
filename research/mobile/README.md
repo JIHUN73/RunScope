@@ -1,6 +1,6 @@
-# 발표용 RunScope Android 앱을 팀원 Mac에서 실행하기
+# RunScope 초기 모바일 실험 · Mac 분석 환경
 
-> 통합본에서는 최상위 폴더의 `prepare.py`를 먼저 실행하세요. 실행 순서는 [시작 안내](../../QUICKSTART.md)를 참고하세요. 연구 기록의 원본 영상과 개별 관측 자료는 별도 준비가 필요합니다.
+> [현재 PC 연동판의 설치 및 실행](../../QUICKSTART.md)은 Windows와 Apple Silicon Mac을 지원합니다. 아래 기록은 초기 실험 환경에 한정됩니다.
 
 이 문서는 발표 당시의 **Compose 앱**과 Mac 분석 환경을 설명한다. 현재 PC 연동 앱은 [Android 안내](../../android/README.md)를 참고한다. Android에서 영상을 고르면 USB로 연결된 Mac이 자세를 분석하고, 앱에 최고·최저 보폭과 각 장면의 점수·체크리스트를 돌려준다. 실제 기기와 Android Studio 에뮬레이터 모두 사용할 수 있다.
 
@@ -20,7 +20,7 @@ python3.13 -m venv .venv
 ## 2. 발표 때 실행
 
 1. **실제 Android**는 개발자 옵션에서 USB 디버깅을 켜고 데이터 전송용 케이블로 Mac에 연결한다. 기기에서 이 Mac의 디버깅을 허용한다. **에뮬레이터**는 Android Studio → Device Manager에서 기기를 하나 시작한다. 분석할 측면 러닝 영상을 기기에 저장한다. 에뮬레이터에서는 MP4를 기기 창에 끌어 놓으면 Downloads에서 선택할 수 있다.
-2. 저장소 루트에서 아래 명령을 실행하거나 Finder에서 `mobile/RunScope.command`를 더블클릭한다. 첫 실행은 원본 앱을 받아 APK를 빌드하고 설치하므로 인터넷 연결이 필요하다. 이후에는 만들어 둔 APK를 사용한다.
+2. 통합본의 `research/` 폴더에서 아래 명령을 실행한다. 첫 실행은 원본 앱을 받아 APK를 빌드하고 설치하므로 인터넷 연결이 필요하다. 이후에는 만들어 둔 APK를 사용한다.
 
 ```bash
 ./mobile/RunScope.command
@@ -34,7 +34,7 @@ python3.13 -m venv .venv
 - **기기를 못 찾는 경우** Android Studio의 기본 SDK를 사용한다면 `"$HOME/Library/Android/sdk/platform-tools/adb" devices`를 실행한다. 한 대가 `device`로 표시되면 실행 파일을 다시 연다. `unauthorized`이면 기기 화면의 RSA 승인 창을 확인한다. 다른 기기와 에뮬레이터가 함께 연결되어 있으면 하나만 남긴다. SDK를 별도 위치에 설치한 경우에만 `ANDROID_HOME`을 그 위치로 설정한다.
 - **모바일 기기 없이 연습**할 때는 같은 실행 파일을 열고 Mac에서 [로컬 분석 화면](http://127.0.0.1:8765)에 접속한다. 발표 앱과 같은 Mac 분석 서버에 영상을 제출할 수 있다.
 - **기존 앱과 서명이 다르다는 오류**가 나오면 새 에뮬레이터에 설치하는 것이 가장 간단하다. 팀원마다 로컬 디버그 서명이 다를 수 있다.
-- **Repository not found**가 나오면 `gh auth status`와 위 두 비공개 저장소 접근 권한을 확인한다. **8765 포트가 이미 사용 중**이면 먼저 열린 RunScope 서버 터미널을 종료한다.
+- **8765 포트가 이미 사용 중**이면 이전에 열어 둔 실험용 서버를 종료한다.
 
 서버는 루프백에만 바인딩되며 Android는 ADB reverse로 연결한다. 앱은 Android Keystore로 암호화한 연결 코드를, 같은 Mac 브라우저는 30일 동안 HttpOnly 쿠키를 사용한다. Mac의 연결 코드는 사용자 전용 `~/Library/Application Support/RunScope/pairing.key`에 저장된다. 업로드한 영상은 요청별 임시 폴더에서 처리 후 삭제한다.
 
@@ -50,7 +50,7 @@ Apple Silicon Mac의 새 폴더와 독립 Python 3.13 환경에서 Release 모�
 
 ## 모델 준비
 
-기본 모델 경로는 이 저장소 루트다. 모델을 다른 곳에 보관하는 기존 환경은 선택적으로 `RUNSCOPE_ASSET_ROOT`를, 별도 Python 환경은 `RUNSCOPE_PYTHON`을 지정할 수 있다.
+기본 모델 경로는 통합본의 `research/` 폴더다. 모델을 다른 곳에 보관하는 기존 환경은 선택적으로 `RUNSCOPE_ASSET_ROOT`를, 별도 Python 환경은 `RUNSCOPE_PYTHON`을 지정할 수 있다.
 
 - experiments/pose_foot_keypoints_v1/models/pose_landmarker_full.task
 - experiments/boundary_regression_v1/artifacts/boundary_regression_v1.joblib
@@ -70,4 +70,4 @@ Apple Silicon Mac의 새 폴더와 독립 Python 3.13 환경에서 Release 모�
 
 기본 Android 진입점은 원본 앱의 영상 준비 탭이다. 영상 선택 및 분석 → 갤러리·속도·연결 코드 입력 → 분석하기 → 내 리포트로 이동한다. 최고 보폭, 최저 보폭, 단계별 최저를 전환하고 각 장면을 눌러 확대할 수 있다. 예시 리포트는 별도로 유지된다. 실제 분석 결과는 메모리에서만 보관한다. 앱을 완전히 종료하면 새로 분석해야 한다.
 
-개인 저장소에는 원본 저장소의 지정 리비전에 적용할 연결 변경분과 신규 Kotlin 화면을 보관한다. 빌드 때 원본에 대한 읽기 권한이 필요하다. 샘플 이미지나 사용자 영상은 이 연결 변경분에 포함하지 않는다. 앱 패키지는 원본과 같은 app.runscope.mobile이며 서명이 다른 기존 앱에는 덮어설치할 수 없다.
+초기 Compose 패치를 재현할 때는 해당 리비전의 Android 소스를 별도로 준비한다. 현재 0.13.0 PC 연동판은 이 패치 없이 실행한다.

@@ -7,10 +7,12 @@ RunScope 0.13.0  |  시연용
 • 두 운영체제 모두 최신 Android SDK Platform-Tools(adb)가 필요합니다. Android Studio의 SDK Manager에서 설치하거나 platform-tools 폴더를 PATH에 추가합니다. Windows에서는 제조사 USB 드라이버가 필요할 수 있습니다.
 • 처음 실행할 때 Python 분석 패키지를 내려받습니다. 인터넷 연결과 여유 디스크 공간이 필요합니다. 기존 설치가 있으면 재사용합니다.
 
+
 설치
-1. ZIP을 쓰기 가능한 짧은 경로에 모두 풉니다. Windows에서는 C:\RunScope 같은 경로를 권장합니다. runtime과 local 폴더를 실행기 옆에 그대로 둡니다.
-2. 직접 빌드한 app-debug.apk를 휴대폰에 설치합니다. 기존 RunScope USB와 서명이 같으면 업데이트합니다. 서명이 다르다는 안내가 나오면 기존 기록 보존을 위해 삭제하지 말고 빌드 출처를 확인합니다.
-3. 휴대폰의 개발자 옵션에서 USB 디버깅을 켭니다. 신뢰하는 PC에 연결한 뒤 휴대폰에서 이 PC의 디버깅 요청을 허용합니다.
+1. 저장소 ZIP 전체를 쓰기 가능한 경로에 풉니다. 실행기는 pc 폴더에 있습니다. local과 runtime 폴더를 실행기 옆에 그대로 둡니다.
+2. prepare.py가 보이는 최상위 폴더에서 Windows는 py -3.13 prepare.py, Mac은 python3.13 prepare.py를 실행합니다. 준비가 끝나면 pc 폴더로 이동합니다.
+3. 휴대폰에 downloads/RunScope-0.13.0-PC-debug.apk를 설치합니다. 기존 앱과 서명이 다르면 기록을 보존하기 위해 별도 테스트 기기를 사용하세요.
+4. 휴대폰의 개발자 옵션에서 USB 디버깅을 켭니다. 신뢰하는 PC에서만 연결을 허용하세요.
 
 매번 사용할 때
 1. 분석할 Android 휴대폰을 USB로 연결합니다. Windows에서는 RunScope USB.bat, macOS에서는 RunScope USB.command를 실행합니다. 분석 중에는 실행 창을 열어 둡니다.
